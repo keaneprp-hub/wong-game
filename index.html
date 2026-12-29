@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>วงนี้มีเรื่อง</title>
+<meta name="claude:search" content="เกมปาร์ตี้ภาษาไทยสำหรับเล่นกับเพื่อนในร้านเหล้า ใช้มือถือเครื่องเดียวส่งวนกัน มี 12 เกม: คำบนหัว คนนอกวง ใบ้ไร้เสียง ชี้ตัว ระเบิดเวลา คุยกันจริงๆ และหมวดไพ่ ได้แก่ ไพ่พาซวย ป๊อกเด้ง สูงต่ำ ขึ้นรถเมล์ ม้าแข่ง สลาฟ เลือกตามมู้ดได้ มีบทลงโทษแบบจิบหรือภารกิจ โหมดคนขับ และกระดานคะแนน หน้าตาเป็นแก้วน้ำมีหน้าบนพื้นสีแดงเข้ม Thai party game, forbidden word, spy, truth questions.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600&family=Kanit:wght@600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#4a0f1c;--deep:#330812;--ink:#fff1d6;--dk:#2a0810;--y:#ffc928;--r:#e8442e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "IBM Plex Sans Thai",Sarabun,sans-serif;overflow-x:clip}
+main{max-width:720px;margin:auto;padding:0 16px 40px;min-height:100vh}
+h1,h2,h3,button,.big{font-family:Kanit,"IBM Plex Sans Thai",sans-serif}
+h1,h2{font-weight:800;font-size:clamp(34px,9vw,50px);line-height:1.2;margin:0;text-wrap:balance}
+h3{font-size:21px;font-weight:800;line-height:1.3;margin:0}
+p{margin:8px 0}small{font-size:14px}
+button{font-weight:600;font-size:17px;line-height:1.3;color:inherit;background:none;border:0;min-height:48px;padding:10px 16px;border-radius:14px;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.go{background:var(--y);color:var(--dk);width:100%;font-size:21px;font-weight:800;min-height:62px;margin-top:12px}
+.alt{background:var(--deep);width:100%;margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row>button{background:var(--deep)}.row>.on{background:var(--ink);color:var(--dk)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:10px 0;margin:0 -8px}
+.card{border-radius:24px;color:var(--dk);padding:24px 20px;margin:8px 0 16px;min-height:280px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.card svg{width:104px;height:auto}
+.big{font-weight:800;font-size:clamp(32px,10vw,54px);line-height:1.3;overflow-wrap:anywhere;text-wrap:balance}
+.mid{font-size:clamp(24px,7vw,34px)}
+.time{font:800 clamp(56px,18vw,88px)/1.1 Kanit,sans-serif;font-variant-numeric:tabular-nums;text-align:center}
+.shake{animation:sh .25s infinite}@keyframes sh{50%{transform:rotate(-4deg)}0%,100%{transform:rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hero{background:#e8442e;margin:0 calc(50% - 50vw);padding:22px 16px 0;text-align:center;color:var(--ink)}
+.hero svg{display:block;width:100%;max-width:560px;margin:4px auto 0}
+.hero p{margin:4px 0 0}
+section{margin-top:22px}section>h3{margin-bottom:10px}
+.tiles{display:flex;flex-wrap:wrap;gap:10px}.tiles button{flex:1 1 40%}
+@media(min-width:640px){.tiles button{flex-basis:22%}}
+.tiles button{color:var(--dk);border-radius:20px;padding:14px 12px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.tiles svg{width:62px;height:auto}.tiles b{font-size:20px;font-weight:800}
+.tiles span{font:400 14px/1.4 "IBM Plex Sans Thai",sans-serif}
+.line{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #ffffff26}.line>:first-child{flex:1}
+.line button{background:var(--deep);padding:8px 12px;font-size:15px}.line .on{background:var(--y);color:var(--dk)}
+input{font:inherit;font-size:17px;color:var(--ink);background:var(--deep);border:0;border-radius:12px;padding:10px 12px;min-height:48px;width:100%}
+input::placeholder{color:#e0b9b0}
+ol{padding-left:24px;margin:10px 0}li{margin:7px 0}
+#pen{position:fixed;inset:0;background:#330812f2;display:grid;place-items:center;padding:16px;overflow:auto;z-index:9}#pen>div{width:100%;max-width:480px}#pen[hidden]{display:none}
+.rank{display:grid;grid-template-columns:7em minmax(0,1fr) 2.5em;gap:10px;align-items:center;margin:10px 0}.rank i{display:block;height:28px;border-radius:8px;background:var(--y);min-width:4px}
+.rank span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pc{background:#fff;color:#2a0810;border-radius:10px;width:46px;height:64px;font:800 20px/1.15 Kanit,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 0 #0003}
+.pc.xl{width:104px;height:146px;font-size:44px;border-radius:16px}.pc.red{color:#c2185b}.pc.bk{background:repeating-linear-gradient(45deg,#c2185b 0 6px,#e8442e 6px 12px)}
+button.pc{padding:0;width:50px;height:70px}.pc.sel{outline:4px solid var(--y);transform:translateY(-6px)}.hand{row-gap:12px;margin:14px 0}
+.lane{position:relative;height:66px;background:var(--deep);border-radius:14px;margin:8px 0;border-right:8px solid var(--y)}
+.lane svg{position:absolute;bottom:4px;width:46px;height:auto;transition:left .3s}.lane b{position:absolute;right:12px;top:14px;font-size:26px}
+.seat{border-radius:16px;padding:10px 12px;margin:8px 0;background:var(--deep);display:flex;align-items:center;justify-content:space-between;gap:10px}.seat.now{outline:3px solid var(--y)}.seat .pcs{flex:none;flex-wrap:nowrap}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="pen" role="dialog" aria-modal="true" aria-label="บทลงโทษ" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),R=n=>Math.floor(Math.random()*n);
+
+/* ---------- คลังคำ: แก้หรือเพิ่มได้ตรงนี้ ---------- */
+const D={
+ban:'จริงดิ|ไม่|อะไรนะ|ใช่|เฮ้ย|กู|มึง|หมดแก้ว|น้ำแข็ง|กลับบ้าน|เมา|พรุ่งนี้|ทำงาน|หัวหน้า|แฟน|แฟนเก่า|โสด|เงินเดือน|หวย|หิว|ห้องน้ำ|สวย|หล่อ|รัก|เพื่อน|โทรศัพท์|ถ่ายรูป|กี่โมง|เท่าไหร่|ทำไม|ที่ไหน|ใคร|แล้วไง|โอเค|ขอโทษ|ขอบคุณ|ตลก|โกหก|แพ้|ชนะ|เพลง|ร้องเพลง|เต้น|อร่อย|เผ็ด|หมูกระทะ|ชาบู|ส้มตำ|กาแฟ|บุฟเฟต์|เกม|คำ|พูด|หัว|หนาว|ร้อน|ฝนตก|รถติด|ง่วง|นอน|แมว|หมา|ผี|ทะเล|เที่ยว|เชียงใหม่|ญี่ปุ่น|ลดความอ้วน|ออกกำลังกาย|อ้วน|แก่|ปีใหม่|วันหยุด|ลาออก|ประชุม|โบนัส|ยืมเงิน|โอน|คนละครึ่ง|เช็กบิล|สั่งเพิ่ม|ชน|เบอร์|ไลน์|ติ๊กต็อก|เน็ตฟลิกซ์|จำได้|ลืม|สัญญา|เดี๋ยว|แป๊บนึง|ถูกต้อง|เก่ง|บ้า|งง|หนึ่ง|สาม|ห้า',
+spy:'สถานที่:ร้านเหล้า,ร้านหมูกระทะ,วัด,สนามบิน,เซเว่น,โรงพยาบาล,ห้องประชุม,งานแต่ง,งานวัด,ฟิตเนส,โรงหนัง,ตลาดนัด,ปั๊มน้ำมัน,ร้านตัดผม,คาราโอเกะ,รถทัวร์,ทะเล,โรงเรียน|อาหาร:ส้มตำ,ชาบู,กะเพราไข่ดาว,ข้าวมันไก่,ลาบ,มาม่า,หมูปิ้ง,ข้าวเหนียวมะม่วง,ทุเรียน,ซูชิ,พิซซ่า,ไข่เจียว,ต้มยำกุ้ง,ลูกชิ้นทอด|อาชีพ:หมอ,ครู,ตำรวจ,ไรเดอร์,นักร้องกลางคืน,หมอดู,พ่อครัว,แอร์โฮสเตส,วินมอเตอร์ไซค์,ช่างไฟ,นักข่าว,กรรมการมวย,ยูทูบเบอร์|ของใกล้ตัว:ร่ม,หมอน,กุญแจรถ,แปรงสีฟัน,พาวเวอร์แบงก์,รองเท้าแตะ,พัดลม,กระทะ,ไม้แขวนเสื้อ,ลิปสติก,แว่นตา,ทิชชู่|เหตุการณ์:เดตแรก,สัมภาษณ์งาน,สอบใบขับขี่,ย้ายบ้าน,เลี้ยงรุ่น,จับฉลากปีใหม่,สงกรานต์,ลอยกระทง,ตื่นสาย,โดนใบสั่ง,ไฟดับ,ทำโทรศัพท์หาย'.split('|').flatMap(s=>{const[c,w]=s.split(':');return w.split(',').map(x=>[c,x])}),
+lip:'พี่ครับ ขอน้ำแข็งเพิ่ม|เมื่อคืนฝันเห็นเลข|แมวหนีออกจากบ้าน|ใครกินไก่ชิ้นสุดท้าย|วันนี้ใครจ่าย|กูไม่ได้เมา|รถจอดชั้นไหนวะ|เจ้านายโทรมา|ขอส้มตำไม่เผ็ด|ปลาหมึกย่างไหม้|อย่าบอกแม่นะ|เข็มขัดหาย|นักร้องเสียงเพี้ยน|ลืมปิดเตาแก๊ส|ยายขายขนมครก|พรุ่งนี้ลาป่วย|กุ้งเต้นได้|ใครตดในรถ|ขอเพลงช้าหน่อย|ไข่เจียวฟูมาก|ฝากซื้อยาแก้แฮงก์|หมาข้างบ้านเห่า|สั่งข้าวผัดไปแล้ว|ทำไมบิลแพงจัง|แฟนเก่าเดินมา|เอาถุงด้วยครับ|กางเกงขาดตอนเต้น|มะม่วงน้ำปลาหวาน|ยืมตังค์ร้อยนึง|จระเข้อยู่ในบึง|ฉันเป็นคนตลก|ไม่เอาผักชี|เรือล่มเมื่อจอด|กล้วยทอดห้าบาท|ไปวัดกันเถอะ|ผีหลอกในห้องน้ำ',
+face:'กินมะนาวทั้งลูก|เห็นบิลแล้วช็อก|กลั้นตดในลิฟต์|แฟนเก่าเดินผ่าน|ถูกหวยแต่ห้ามบอกใคร|ลืมชื่อคนที่คุยอยู่|หิวแต่เกรงใจ|แอบง่วงในที่ประชุม|เผ็ดแต่ทำเป็นไม่เผ็ด|โดนชมแล้วเขิน|จับได้ว่าเพื่อนโกหก|ได้ของขวัญที่ไม่ชอบ|เห็นผีแต่ทำเป็นไม่เห็น|หัวหน้าทักวันหยุด|อยากกลับบ้านแล้ว|เหยียบเลโก้|ภูมิใจในตัวเองเกินเหตุ|รอเพื่อนที่บอกว่าใกล้ถึงแล้ว|มั่นใจว่าร้องเพลงเพราะ|กินของร้อนจัด|เผลอส่งแชตผิดคน|เห็นหมาน่ารัก|โดนถ่ายรูปทีเผลอ|จามไม่ออก',
+who:'บอกว่า "ใกล้ถึงแล้ว" ทั้งที่ยังไม่อาบน้ำ|หายไปเข้าห้องน้ำตอนบิลมา|ทักแฟนเก่าคืนนี้|จะได้แต่งงานคนต่อไป|จะรวยก่อนเพื่อน|จะร้องไห้ก่อนร้านปิด|เก็บความลับไม่อยู่ที่สุด|อ่านแชตแล้วไม่ตอบ|เล่าเรื่องเดิมซ้ำบ่อยที่สุด|รอดในเกาะร้างได้นานสุด|ตายคนแรกในหนังผี|เคยแอบชอบคนในวงนี้|เปย์หนักจนน่าห่วง|บอกจะลดน้ำหนักแต่สั่งของทอด|เชื่อหมอดูมากกว่าเพื่อน|จะลุกไปขอเพลงแล้วร้องเอง|ขี้งอนที่สุด|ปากแข็งที่สุด|ใจอ่อนที่สุด|โดนหลอกง่ายที่สุด|วางแผนทริปแล้วเทเอง|ถ่ายรูปให้เพื่อนได้แย่ที่สุด|ถ้าได้เป็นหัวหน้าแล้วลูกน้องจะลาออกหมด|ยืมของแล้วไม่คืน|หลับก่อนเพื่อนทุกทริป|มีแอ็กหลุม|พูดว่า "แก้วสุดท้าย" แล้วไม่จริง|จะโทรหาเมื่อมีเรื่องด่วนตอนตีสาม|เถียงกับ AI ก็ยังไม่ยอมแพ้|คิดว่าตัวเองขับรถเก่งสุด|เป็นพ่อแม่ของแก๊ง|จะดังในติ๊กต็อกเพราะเรื่องน่าอาย|ใช้เงินเดือนหมดตั้งแต่สัปดาห์แรก|รู้เรื่องชาวบ้านเยอะสุด|จะไปอยู่ต่างประเทศจริงๆ|แต่งตัวนานที่สุด|ดุที่สุดเวลาหิว|เปลี่ยนไปมากที่สุดตั้งแต่รู้จักกัน|คนในวงรักที่สุดแต่ไม่เคยบอก|ควรได้พักมากที่สุดตอนนี้',
+bomb:'ยี่ห้อเบียร์หรือเครื่องดื่ม|กับแกล้ม|จังหวัดในภาคอีสาน|เพลงอกหัก|ข้ออ้างเวลามาสาย|ข้ออ้างลางาน|สิ่งที่อยู่ในห้องน้ำ|ชื่อผีไทย|เมนูไข่|นักร้องลูกทุ่ง|ของที่ซื้อในเซเว่น|สัตว์ที่มี 4 ขา|ประเทศในเอเชีย|คำที่ใช้ง้อแฟน|ชื่อเล่นที่เป็นผลไม้|หนังไทย|ผลไม้|แบรนด์รถ|กีฬาที่ใช้ลูกบอล|สถานีรถไฟฟ้า|ของที่ลืมบ่อย|คำที่ขึ้นต้นด้วย ก|คำที่ขึ้นต้นด้วย ป|เมนูเส้น|อาชีพที่ใส่เครื่องแบบ|สิ่งที่หัวหน้าชอบพูด|ของในงานวัด|เกมมือถือ|วงดนตรีไทย|ส่วนผสมในส้มตำ|สิ่งที่ไม่ควรพูดในเดตแรก|ขนมไทย|ของสีแดง|ทะเลหรือเกาะในไทย|แอปในมือถือ',
+deep0:'ช่วงนี้มีอะไรเล็กๆ ที่ทำให้ยิ้มได้|ครั้งแรกที่เจอคนทางซ้าย คิดกับเขายังไง|เพลงไหนฟังแล้วย้อนกลับไปช่วงหนึ่งของชีวิตทันที|ถ้าพรุ่งนี้ไม่ต้องทำงาน จะใช้ทั้งวันยังไง|วีรกรรมไหนของแก๊งที่เล่ากี่ทีก็ยังขำ|อะไรที่ปีนี้ทำแล้วภูมิใจ แต่ยังไม่ได้อวดใคร|เคยเข้าใจผิดเรื่องอะไรมานานมาก|ของชิ้นไหนที่ไม่มีราคาแต่ทิ้งไม่ลง|อยากเก่งเรื่องอะไรขึ้นมาในคืนเดียว|คำชมไหนที่ยังจำได้จนวันนี้|ถ้าทำร้านด้วยกันทั้งวง ใครควรทำตำแหน่งไหน|ทริปไหนกับเพื่อนที่อยากย้อนกลับไปอีกครั้ง'.split('|'),
+deep1:'ปีที่ผ่านมาเปลี่ยนความคิดเรื่องอะไรมากที่สุด|เรื่องไหนที่คนชอบเข้าใจคุณผิด|ตอนนี้กำลังวิ่งตามอะไรอยู่ แล้วยังอยากได้มันจริงไหม|ถ้าเงินไม่ใช่ปัญหา จะยังทำงานเดิมไหม|เคยตัดสินใจอะไรที่ตอนนั้นดูพลาด แต่ตอนนี้ขอบคุณ|นิสัยไหนของตัวเองที่กำลังพยายามแก้|อะไรที่คุณทำเพื่อคนอื่น แต่ไม่มีใครรู้|เลิกคบใครสักคนเพราะอะไรได้บ้าง|ความสำเร็จของเพื่อนในวงเรื่องไหนที่คุณแอบภูมิใจแทน|อีก 5 ปีอยากให้วงนี้เป็นยังไง|คำแนะนำไหนที่ได้มาแล้วใช้ได้จริง|เรื่องไหนที่ควรพูดว่า "ไม่" แต่ยังพูดไม่ออก'.split('|'),
+deep2:'มีเรื่องไหนอยากขอโทษใครในวงนี้ไหม|อยากขอบคุณใครในวง เรื่องอะไรที่ไม่เคยได้พูด|ตอนนี้กลัวเสียอะไรมากที่สุด|เวลาไม่ไหว อยากให้เพื่อนทำยังไงกับคุณ|เรื่องอะไรที่เก็บไว้คนเดียวนานเกินไปแล้ว เล่าเท่าที่อยากเล่า|ถ้าได้คุยกับตัวเองเมื่อ 10 ปีก่อนหนึ่งนาที จะบอกอะไร|อะไรคือสิ่งที่พ่อแม่ทำไว้ แล้วคุณเพิ่งเข้าใจตอนโต|คุณให้อภัยตัวเองเรื่องไหนได้แล้วบ้าง|ความสัมพันธ์ไหนที่สอนคุณมากที่สุด|ถ้าคืนนี้เป็นคืนสุดท้ายที่ครบวง อยากพูดอะไรกับทุกคน'.split('|'),
+job:'ชมคนทางขวา 3 ข้อ ห้ามขำ|พูดเสียงพากย์หนังจีนจนถึงตาหน้า|ร้องท่อนฮุกเพลงที่เพื่อนเลือก 1 ท่อน|ทำท่าประจำตัวใหม่ แล้วใช้มันทุกครั้งที่ถูกเรียกชื่อ|เล่ามุกแป้ก 1 มุก ถ้าไม่มีใครขำ เล่าอีกมุก|ทำหน้าหล่อหรือสวยค้าง 10 วินาที|เรียกทุกคนว่า "ท่านประธาน" จนถึงตาหน้า|รีวิวน้ำเปล่าในแก้วเหมือนไวน์ราคาแสน|เลียนแบบคนในวง ให้เพื่อนทายว่าใคร|รินน้ำหรือเติมน้ำแข็งให้ทั้งโต๊ะ|พูดประโยคต่อไปเป็นกลอน|อ่านเมนูร้านเหมือนข่าวด่วน|เล่าเรื่องน่าอายสมัยเรียน 1 เรื่อง|เต้นท่าเดียวซ้ำ 10 วินาที บนเก้าอี้ที่นั่งอยู่|ขายของที่อยู่ใกล้มือที่สุดใน 20 วินาที|พูดชื่อเพื่อนทั้งวงให้ครบในลมหายใจเดียว|ให้คนทางซ้ายตั้งฉายา ใช้ไปทั้งเกม|ทำเสียงนักพากย์มวย พากย์คนที่กำลังกิน'
+};
+for(const k in D)if(typeof D[k]=='string')D[k]=D[k].split('|');
+const CARDS=[
+['A','โดนทั้งวง','ไม่มีใครรอด แตะปุ่มทั้งวงด้านล่าง'],['2','ชี้เหยื่อ','เลือกเพื่อนหนึ่งคนให้โดน'],['3','เข้าตัว','คนเปิดไพ่โดนเอง'],['4','ซ้ายซวย','คนทางซ้ายของคนเปิดโดน'],['5','ขวาซวย','คนทางขวาของคนเปิดโดน'],
+['6','ออกกฎวง','ตั้งกฎหนึ่งข้อ เช่น ห้ามเรียกชื่อเล่น ใครผิดโดน ใช้จนกว่าจะมี 6 ใบใหม่'],['7','เจ็ดตู้ม','นับเลขวนวง เจอเลขที่มี 7 หรือหาร 7 ลงตัว ให้พูด "ตู้ม" แทน ใครพลาดโดน'],['8','คู่กรรม','เลือกคู่หนึ่งคน จนกว่าจะมี 8 ใบใหม่ ใครโดน อีกคนโดนด้วย'],
+['9','หน้านิ่ง','ทั้งวงห้ามยิ้ม 30 วินาที คนเปิดไพ่ป่วนได้เต็มที่ ใครหลุดคนแรกโดน'],['10','หมวดคำ','คนเปิดตั้งหมวด พูดวนห้ามซ้ำ ใครคิดไม่ออกโดน'],['J','สุภาพชน','คนเปิดต้องลงท้ายทุกประโยคว่า "ขอรับกระผม" จนถึงตาหน้า หลุดเมื่อไรโดน'],['Q','เจ้าคำถาม','ใครเผลอตอบคำถามของคนเปิดไพ่ โดนทันที ใช้จนกว่าจะมี Q ใบใหม่'],['K','พ้นเคราะห์','คนเปิดได้ลดแต้มซวย 1 แต้ม']];
+
+/* ---------- เกม ---------- */
+const G={
+ban:{n:'คำบนหัว',s:'ห้ามพูดคำที่เพื่อนเห็น แต่คุณไม่เห็น',m:'ปั่น',c:'#ffc928',l:'#e8442e',f:'smirk',min:2,h:['ทีละคนหลับตา ให้เพื่อนคนอื่นดูคำของคนนั้น','คุยกันปกติ หลอกให้เพื่อนพูดคำของตัวเองออกมา','ใครหลุดพูด แตะ "หลุด" แล้วได้คำใหม่ หมดเวลา ใครหลุดน้อยสุดชนะ']},
+spy:{n:'คนนอกวง',s:'ทุกคนรู้คำเดียวกัน ยกเว้นหนึ่งคน',m:'จริงจัง',c:'#7cc6e8',l:'#2a5d9c',f:'cool',min:3,h:['ส่งเครื่องวน แอบดูคำทีละคน หนึ่งคนจะเป็นคนนอกวง','ผลัดกันถามตอบเรื่องคำนั้น อย่าใบ้ชัดเกินจนคนนอกเดาได้','โหวตจับตัว ถ้าจับถูก คนนอกยังมีสิทธิ์เดาคำหนึ่งครั้ง']},
+card:{n:'ไพ่พาซวย',s:'เปิดไพ่ รับกรรมตามเลข',m:'ขำ',c:'#ff9eb5',l:'#c2185b',f:'dizzy',min:2,h:['ผลัดกันเปิดไพ่จากสำรับ 52 ใบ','ทำตามกติกาของเลขที่ได้','แตะชื่อคนที่โดน แล้วส่งต่อ']},
+lip:{n:'ใบ้ไร้เสียง',s:'อ่านปาก หรือทายสีหน้า ใน 60 วิ',m:'ขำ',c:'#ff8a3c',l:'#7a2d8c',f:'shout',min:2,h:['คนใบ้ถือเครื่อง อย่าให้เพื่อนเห็นจอ','อ่านปาก: ขยับปากห้ามมีเสียง ทายหน้า: ใช้สีหน้าอย่างเดียว','ทายถูกไม่ถึง 3 ข้อใน 60 วินาที คนใบ้โดน']},
+who:{n:'ชี้ตัว',s:'ใครในวงนี้น่าจะ... นับสามแล้วชี้',m:'ปั่น',c:'#c3a6f0',l:'#5b2a9d',f:'laugh',min:3,h:['อ่านคำถามให้ทั้งวงฟัง','นับสาม สอง หนึ่ง แล้วชี้พร้อมกัน','คนที่โดนชี้เยอะสุดโดน เสมอกันโดนคู่']},
+bomb:{n:'ระเบิดเวลา',s:'ตอบให้ไว ส่งให้ทัน ก่อนตู้ม',m:'ขำ',c:'#fff1d6',l:'#e8442e',f:'panic',min:2,h:['พูดคำในหมวดที่ขึ้น ห้ามซ้ำ','ตอบแล้วแตะ "ส่งต่อ" ยื่นเครื่องให้คนถัดไป','ระเบิดตอนอยู่ในมือใคร คนนั้นโดน ไม่มีใครรู้เวลา']},
+deep:{n:'คุยกันจริงๆ',s:'คำถามที่ไม่ค่อยได้ถามกัน',m:'จริงจัง',c:'#f2b8a0',l:'#8c3b2a',f:'calm',min:2,h:['เลือกความลึก แล้วผลัดกันตอบ','ระหว่างเพื่อนตอบ ห้ามแซว ห้ามแทรก','ไม่อยากตอบก็ข้ามได้เลย ไม่มีบทลงโทษ']},
+pok:{n:'ป๊อกเด้ง',s:'วัดแต้มกับเจ้ามือ ใครใกล้ 9 กว่ารอด',m:'ไพ่',c:'#e88fd0',l:'#5b2a9d',f:'cool',min:2,h:['แจกคนละ 2 ใบ นับเฉพาะหลักหน่วย A เป็น 1 ส่วน 10 J Q K เป็น 0','ได้ 8 หรือ 9 ตั้งแต่สองใบแรกคือป๊อก นอกนั้นเลือกจั่วเพิ่มได้ 1 ใบ','แต้มน้อยกว่าเจ้ามือโดน ถ้าคนชนะมีมากกว่าคนแพ้ เจ้ามือโดน 1 ครั้ง','เล่นเอาแต้มซวยเท่านั้น ไม่มีเดิมพันเงิน']},
+hilo:{n:'สูงต่ำ',s:'ใบต่อไปสูงหรือต่ำกว่า ถูก 3 ใบรอด',m:'ไพ่',c:'#ff8f7a',l:'#5b2a9d',f:'shout',min:2,h:['ทายว่าไพ่ใบต่อไปจะสูงหรือต่ำกว่าใบที่เห็น','A ต่ำสุด K สูงสุด ออกเท่ากันถือว่าถูก','ถูกครบ 3 ใบติดรอดและส่งต่อ พลาดเมื่อไรโดน']},
+bus:{n:'ขึ้นรถเมล์',s:'ทาย 4 ป้าย ถึงปลายทางได้ชี้เหยื่อ',m:'ไพ่',c:'#ffd97a',l:'#2a5d9c',f:'panic',min:2,h:['ป้าย 1 ทายสี ป้าย 2 ทายสูงต่ำ ป้าย 3 ทายว่าอยู่ในหรือนอกช่วง ป้าย 4 ทายดอก','ป้าย 2 และ 3 ออกเลขเท่ากันถือว่าพลาด','พลาดโดนแล้วลงรถ ผ่านครบ 4 ป้ายได้เลือกเพื่อนให้โดน']},
+race:{n:'ม้าแข่ง',s:'เลือกดอก แล้วลุ้นแก้ววิ่งเข้าเส้น',m:'ไพ่',c:'#9fb8f5',l:'#c2185b',f:'laugh',min:2,h:['แต่ละคนเลือกดอกของตัวเอง เลือกซ้ำกันได้','เปิดไพ่ทีละใบ ออกดอกไหน ดอกนั้นวิ่งหนึ่งช่อง','ดอกแรกที่วิ่งครบ 6 ช่องชนะ คนที่เลือกดอกรั้งท้ายโดน']},
+slave:{n:'สลาฟ',s:'ลงไพ่ให้หมดมือก่อน ใครหมดท้ายสุดโดน',m:'ไพ่',c:'#8fd3d1',l:'#c2185b',f:'smirk',min:3,max:8,h:['แจกหมดสำรับ 3 เล็กสุด 2 ใหญ่สุด ดอกเรียง ♣ ♦ ♥ ♠ ตาแรกคนถือ 3♣ เริ่ม','ลงเดี่ยว คู่ หรือตอง ให้สูงกว่าบนโต๊ะ ตองทับเดี่ยวได้ สี่ใบทับคู่ได้','ผ่านแล้วพักจนจบกอง ทุกคนผ่านหมด คนลงล่าสุดได้เริ่มกองใหม่','หมดมือคนแรกเป็นคิง คนสุดท้ายเป็นสลาฟและโดน','ตาถัดไปสลาฟส่ง 2 ใบใหญ่สุดให้คิง คิงคืน 2 ใบเล็กสุด ถ้า 4 คนขึ้นไป ควีนกับรองสลาฟแลก 1 ใบ แล้วสลาฟเริ่ม','ล้มคิง: ถ้าคิงเก่าไม่ได้หมดมือคนแรก ตกเป็นสลาฟทันที']}
+};
+G.card.k=1;
+const inMood=g=>S.mood=='ทั้งหมด'||g.m==S.mood||S.mood=='ไพ่'&&g.k;
+const SU='♠♥♦♣',RK='A 2 3 4 5 6 7 8 9 10 J Q K'.split(' '),su=c=>c/13|0,rk=c=>c%13,isRed=c=>su(c)==1||su(c)==2;
+const pc=(c,x='')=>c==null?`<div class="pc bk ${x}"></div>`:`<div class="pc ${x} ${isRed(c)?'red':''}"><span>${RK[rk(c)]}</span><span>${SU[su(c)]}</span></div>`;
+const shuf=()=>{const u=[...Array(52).keys()];for(let i=51;i;i--){const j=R(i+1);[u[i],u[j]]=[u[j],u[i]]}return u};
+const deal=()=>{if(!S.dk?.length)S.dk=shuf();return S.dk.pop()};
+const pts=h=>h.reduce((a,c)=>a+(rk(c)<9?rk(c)+1:0),0)%10,isPok=h=>h.length==2&&pts(h)>7,val=h=>pts(h)+(isPok(h)?10:0);
+const settle=()=>{const d=val(S.hand[S.dl]),o=S.hand.map((h,i)=>i==S.dl?0:Math.sign(val(h)-d)),l=[...o.keys()].filter(i=>o[i]<0),w=o.filter(x=>x>0).length;if(w>l.length)l.push(S.dl);S.res=o;S.due=l.length?l:null};
+const padv=()=>{do next();while(S.turn!=S.dl&&isPok(S.hand[S.turn]));if(S.turn==S.dl){if(pts(S.hand[S.dl])<5)S.hand[S.dl].push(deal());settle()}};
+const pdeal=()=>{S.dk=shuf();S.res=S.due=null;S.hand=S.p.map(()=>[deal(),deal()]);S.turn=S.dl;isPok(S.hand[S.dl])?settle():padv()};
+const st=c=>(rk(c)+11)%13*4+3-su(c),top1=a=>Math.max(...a.map(st)),C3=41;
+const alive=i=>!S.z.out.includes(i)&&S.z.fall!==i;
+const sdeal=()=>{const n=S.p.length,z=S.z={prev:S.z?.prev,out:[],fall:null,pile:null,by:null,ps:[],sel:[],msg:'',hand:S.p.map(()=>[])},d=shuf(),o=R(n);d.forEach((c,i)=>z.hand[(i+o)%n].push(c));
+const sort=()=>z.hand.forEach(h=>h.sort((a,b)=>st(a)-st(b)));sort();
+if(z.prev){const q=z.prev,sw=(hi,lo,k)=>{const up=z.hand[lo].splice(-k),dn=z.hand[hi].splice(0,k);z.hand[lo].push(...dn);z.hand[hi].push(...up)};sw(q[0],q[n-1],2);if(n>3)sw(q[1],q[n-2],1);sort();z.king=q[0];S.turn=q[n-1];z.msg=`แลกไพ่ให้แล้ว สลาฟ ${nm(S.turn)} เริ่มก่อน`}
+else{z.first=1;S.turn=z.hand.findIndex(h=>h.includes(C3));z.msg=`${nm(S.turn)} ถือ 3♣ ได้เริ่มก่อน`}S.open=0};
+const canPlay=a=>{const z=S.z;if(!a.length||a.some(c=>rk(c)!=rk(a[0])))return 0;if(z.first&&!a.includes(C3))return 0;if(!z.pile)return 1;const d=a.length-z.pile.length;return d==0?top1(a)>top1(z.pile):d==2};
+const sadv=i=>{const z=S.z,n=S.p.length;S.open=0;z.sel=[];for(let k=1;k<n;k++){const j=(i+k)%n;if(j!=z.by&&alive(j)&&!z.ps.includes(j)){S.turn=j;return}}
+let l=z.by;while(!alive(l))l=(l+1)%n;z.pile=null;z.ps=[];S.turn=l;z.msg+=` จบกอง ${nm(l)} เริ่มใหม่`};
+const RO=(k,n)=>k==0?'คิง':k==n-1?'สลาฟ':n>3&&k==1?'ควีน':n>3&&k==n-2?'รองสลาฟ':'ประชาชน';
+const nextBtn=a=>btn(a,`ส่งให้ ${nm((S.turn+1)%S.p.length)}`,'go'),dueBtn=()=>btn('due',`รับกรรม: ${S.due.map(nm).join(', ')}`,'go');
+
+/* ---------- ตัวละครแก้ว ---------- */
+const E={
+smirk:'<path d="M30 58h14M56 58h14" stroke-width="5"/><circle cx="41" cy="62" r="4" class="k"/><circle cx="67" cy="62" r="4" class="k"/><path d="M38 80q16 8 26-5"/>',
+cool:'<path d="M26 54h48v6q0 11-11 11-9 0-11-10h-4q-2 10-11 10-11 0-11-11z" class="k"/><path d="M42 84h16"/>',
+dizzy:'<path d="M32 54l12 12M44 54L32 66M56 54l12 12M68 54L56 66"/><path d="M34 84q5-8 10 0t10 0 10 0"/>',
+shout:'<circle cx="37" cy="58" r="5" class="k"/><circle cx="63" cy="58" r="5" class="k"/><ellipse cx="50" cy="81" rx="11" ry="13" class="k"/><ellipse cx="50" cy="88" rx="7" ry="5" fill="#ff7a7a" stroke="none"/>',
+laugh:'<path d="M29 62q8-12 16 0M55 62q8-12 16 0"/><path d="M33 72h34q-2 22-17 22T33 72z" class="k"/><path d="M39 88q11-7 22 0-5 6-11 6t-11-6z" fill="#ff7a7a" stroke="none"/>',
+panic:'<circle cx="37" cy="60" r="9" fill="#fff"/><circle cx="63" cy="60" r="9" fill="#fff"/><circle cx="37" cy="61" r="3" class="k"/><circle cx="63" cy="61" r="3" class="k"/><path d="M36 84l6-5 6 5 6-5 6 5 5-5"/>',
+calm:'<path d="M30 60q7 7 14 0M56 60q7 7 14 0"/><path d="M40 78q10 9 20 0"/>'};
+const glass=(l,f)=>`<g stroke-linecap="round" stroke-linejoin="round"><path d="M12 8H88L78 104Q77 110 70 110H30Q23 110 22 104Z" fill="#fff" fill-opacity=".62"/><path d="M15 34Q32 28 50 34T85 34L77.500 101Q77 105 71 105H29Q23 105 22.500 101Z" fill="${l}"/><rect x="28" y="20" width="21" height="21" rx="5" fill="#fff" fill-opacity=".8" transform="rotate(-14 38 30)"/><rect x="54" y="17" width="19" height="19" rx="5" fill="#fff" fill-opacity=".65" transform="rotate(16 63 26)"/><path d="M72 34L85 34 77.500 101Q77 105 71 105H64Z" fill="#000" fill-opacity=".16"/><path d="M21 42l5 46" stroke="#fff" stroke-opacity=".6" stroke-width="4"/><path d="M26 50Q50 42 74 50L71 96Q50 104 29 96Z" fill="#fff1d6"/><g fill="none" stroke="#2a0810" stroke-width="4">${E[f].replace(/class="k"/g,'fill="#2a0810"')}</g></g>`;
+const pic=(l,f,c='')=>`<svg viewBox="0 0 100 114" aria-hidden="true" class="${c}">${glass(l,f)}</svg>`;
+const hero=`<svg viewBox="0 0 400 196" role="img" aria-label="แก้วสามใบมีหน้าตาคนละมู้ดกับถังน้ำแข็งบนโต๊ะ"><ellipse cx="200" cy="190" rx="215" ry="52" fill="#4a0f1c"/><ellipse cx="200" cy="184" rx="196" ry="38" fill="#7a1b2b"/>
+<g fill="#330812"><ellipse cx="84" cy="176" rx="48" ry="8"/><ellipse cx="206" cy="184" rx="56" ry="9"/><ellipse cx="322" cy="176" rx="50" ry="8"/></g>
+<path d="M272 62H368L356 166Q355 174 346 174H294Q285 174 284 166Z" fill="#dfe6ea"/><path d="M340 62H368L356 166Q355 174 346 174H330Z" fill="#a9b7bf"/><path d="M272 62q48-86 96 0" fill="none" stroke="#a9b7bf" stroke-width="6"/><g fill="#fff"><rect x="284" y="44" width="26" height="26" rx="5" transform="rotate(-12 297 57)"/><rect x="312" y="36" width="27" height="27" rx="5" transform="rotate(14 325 50)"/><rect x="336" y="46" width="22" height="22" rx="5" transform="rotate(-20 347 57)"/></g><rect x="266" y="60" width="108" height="11" rx="5" fill="#f5f9fb"/><g stroke="#2a0810" stroke-width="5" stroke-linecap="round" fill="none"><path d="M298 112h12M330 112h12M308 136q12 10 24 0"/></g>
+<g transform="translate(32 62) rotate(-5 50 55)">${glass('#ffc928','smirk')}</g><g transform="translate(138 26) scale(1.38)">${glass('#ff8a3c','laugh')}</g></svg>`;
+
+/* ---------- สถานะ ---------- */
+const KEY='wong-v1';
+let S={v:'home',p:['ตัวตึง','คนมาสาย','คนชวน','เจ้าภาพ'].map(n=>({n,d:0,s:0})),mood:'ทั้งหมด',mode:'sip',used:{},turn:0,tot:0,q:[],opt:{mins:5,lip:'lip',deep:0}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({p:S.p,mode:S.mode,used:S.used,tot:S.tot,opt:S.opt}))}catch{}};
+const draw=(k,n)=>{let u=S.used[k];if(!u||!u.length||u.some(x=>x>=n)){u=[...Array(n).keys()];for(let i=n-1;i;i--){const j=R(i+1);[u[i],u[j]]=[u[j],u[i]]}S.used[k]=u}return u.pop()};
+const pick=k=>D[k][draw(k,D[k].length)];
+const nm=i=>esc(S.p[i]?.n||'');
+const next=()=>S.turn=(S.turn+1)%S.p.length;
+const hit=(...a)=>{for(const i of a){const p=S.p[i];p.s++;S.tot++;const sip=!p.d&&(S.mode=='sip'||S.mode=='mix'&&R(2));S.q.push({i,sip:+!!sip,t:sip?'จิบ 1 อึก':pick('job')});if(S.tot%8==0)S.q.push({water:1})}buzz()};
+let ac;const beep=(f,d=.08)=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.value=.12;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch{}};
+const buzz=()=>{beep(140,.35);try{navigator.vibrate?.(200)}catch{}};
+const left=()=>S.left??Math.max(0,(S.end||0)-Date.now()),mmss=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const run=s=>{S.end=Date.now()+s*1000;S.left=null};
+
+/* ---------- หน้าจอ ---------- */
+const btn=(a,t,c='')=>`<button data-a="${a}" class="${c}">${t}</button>`;
+const people=(a,t)=>`<h3>${t}</h3><div class="row" style="margin-top:10px">${S.p.map((p,i)=>btn(a+':'+i,esc(p.n))).join('')}</div>`;
+const card=(h,c)=>`<div class="card" style="background:${c||G[S.g].c}">${h}</div>`;
+const top_=()=>`<div class="bar">${btn('home','‹ เลิกเกมนี้')}${btn('score','แต้มซวย')}</div>`;
+const V={
+home(){const gs=Object.entries(G).filter(([,g])=>inMood(g));
+return `<div class="hero"><h1>วงนี้มีเรื่อง</h1><p>12 เกม เครื่องเดียว ส่งวนทั้งโต๊ะ</p>${hero}</div>
+<section><h3>คืนนี้มู้ดไหน</h3><div class="row">${['ทั้งหมด','ขำ','ปั่น','จริงจัง','ไพ่'].map(m=>btn('mood:'+m,m,m==S.mood?'on':'')).join('')}</div></section>
+<section class="tiles">${gs.map(([k,g])=>`<button data-a="open:${k}" style="background:${g.c}">${pic(g.l,g.f)}<b>${g.n}</b><span>${g.s}</span></button>`).join('')}<button data-a="rand" style="background:#e8442e;color:#fff1d6">${pic('#ffc928','dizzy')}<b>สุ่มให้หน่อย</b><span>เลือกไม่ถูก ให้แก้วเลือก</span></button></section>
+<section><h3>ใครอยู่ในวง (${S.p.length} คน)</h3><p>${S.p.map(p=>esc(p.n)+(p.d?' (ขับรถ)':'')).join(', ')}</p><div class="two">${btn('ppl','แก้รายชื่อ','alt')}${btn('score','กระดานแต้มซวย','alt')}</div></section>
+<section><h3>โดนแล้วต้องทำอะไร</h3><div class="row">${[['sip','จิบ'],['job','ภารกิจ ไม่ดื่ม'],['mix','สุ่มทั้งคู่']].map(([k,t])=>btn('mode:'+k,t,k==S.mode?'on':'')).join('')}</div><p><small>คนขับรถได้ภารกิจแทนเสมอ จิบเป็นน้ำเปล่าหรือน้ำอัดลมก็ได้ วงเหล้าเฉพาะอายุ 20 ปีขึ้นไป</small></p></section>`},
+ppl(){return `<div class="bar">${btn('home','‹ กลับ')}</div><h2>ใครอยู่ในวง</h2><p>เรียงตามที่นั่งวนไปทางเดียวกัน คนที่ต้องขับรถให้แตะ "ขับรถ"</p>${S.p.map((p,i)=>`<div class="line"><input id="n${i}" data-n="${i}" value="${esc(p.n)}" maxlength="16" aria-label="ชื่อคนที่ ${i+1}">${btn('drv:'+i,'ขับรถ',p.d?'on':'')}${btn('del:'+i,'ลบ')}</div>`).join('')}
+<form id="add" class="line"><input id="new" value="${esc(S.draft||'')}" maxlength="16" placeholder="ชื่อเพื่อนอีกคน" autocomplete="off"><button class="on">เพิ่ม</button></form>${btn('home','เสร็จแล้ว','go')}`},
+score(){const a=S.p.map((p,i)=>[p.s,i]).sort((x,y)=>y[0]-x[0]),mx=Math.max(1,a[0][0]);return `<div class="bar">${btn('back','‹ กลับ')}</div><h2>${a[0][0]?`${nm(a[0][1])} ซวยสุดในวง`:'ยังไม่มีใครซวย'}</h2><section>${a.map(([s,i])=>`<div class="rank"><span>${nm(i)}</span><i style="width:${s/mx*100}%"></i><b>${s}</b></div>`).join('')}</section>${btn('zero','เริ่มนับแต้มใหม่','alt')}`},
+intro(){const g=G[S.g],few=S.p.length<g.min||S.p.length>g.max,o=S.opt;return `<div class="bar">${btn('home','‹ เลือกเกมอื่น')}</div><div class="card" style="background:${g.c};min-height:0">${pic(g.l,g.f)}<h2>${g.n}</h2></div><ol>${g.h.map(x=>`<li>${x}</li>`).join('')}</ol>
+${S.g=='ban'||S.g=='spy'?`<h3>เวลา</h3><div class="row" style="margin-top:8px">${[3,5,8].map(m=>btn('mins:'+m,m+' นาที',o.mins==m?'on':'')).join('')}</div>`:''}
+${S.g=='lip'?`<h3>แบบไหนดี</h3><div class="row" style="margin-top:8px">${[['lip','อ่านปาก'],['face','ทายหน้า']].map(([k,t])=>btn('lipm:'+k,t,o.lip==k?'on':'')).join('')}</div>`:''}
+${S.g=='deep'?`<h3>ลึกแค่ไหน</h3><div class="row" style="margin-top:8px">${['เบาๆ','เริ่มคิด','เปิดใจ'].map((t,k)=>btn('deepm:'+k,t,o.deep==k?'on':'')).join('')}</div>`:''}
+${few?`<p>เกมนี้เล่น${g.max?` ${g.min} ถึง ${g.max} คน`:`อย่างน้อย ${g.min} คน`} ตอนนี้มี ${S.p.length} คน</p>${btn('ppl','แก้รายชื่อ','go')}`:btn('start','เริ่มเลย','go')}`},
+/* คำบนหัว */
+banset(){return top_()+(S.open?card(`<p>คำของ ${nm(S.k)}</p><div class="big">${esc(S.w[S.k])}</div>`)+btn('banok','จำได้แล้ว ปิดจอ','go')+btn('banre','เปลี่ยนคำ','alt'):card(`${pic(G.ban.l,'calm')}<div class="big mid">${nm(S.k)} หลับตาก่อน</div><p>แล้วหันจอให้คนอื่นดู</p>`)+btn('see',`${nm(S.k)} หลับตาแล้ว เปิดคำ`,'go'))},
+banplay(){return top_()+`<div class="time" id="t">${mmss(left())}</div><p style="text-align:center">คุยกันได้เลย ใครหลุดพูดคำตัวเอง แตะหลุด</p>${S.p.map((p,i)=>`<div class="line"><b>${esc(p.n)} <small>หลุด ${S.sl[i]} ครั้ง</small></b>${btn('peek:'+i,'ดูคำ')}${btn('slip:'+i,'หลุด','on')}</div>`).join('')}<p><small>ลืมคำของใคร แตะ "ดูคำ" โดยให้เจ้าตัวหันหน้าหนีก่อน</small></p><div class="two">${btn('pause',S.left!=null?'เล่นต่อ':'หยุดเวลา','alt')}${btn('banend','จบเกม','alt')}</div>`},
+banend(){const m=Math.min(...S.sl);return top_()+card(`${pic(G.ban.l,'laugh')}<p>รอดเก่งสุด</p><div class="big mid">${S.sl.map((x,i)=>x==m?nm(i):0).filter(Boolean).join(', ')}</div>`)+S.p.map((p,i)=>`<div class="line"><span>${esc(p.n)}: คำล่าสุดคือ <b>${esc(S.w[i])}</b></span><b>หลุด ${S.sl[i]}</b></div>`).join('')+btn('start','เล่นอีกรอบ','go')},
+/* คนนอกวง */
+spyset(){const me=S.k==S.spy;return top_()+(S.open?card(me?`${pic(G.spy.l,'cool')}<div class="big mid">คุณคือคนนอกวง</div><p>รู้แค่ว่าเป็นหมวด ${S.w[0]} ทำเนียนไว้</p>`:`<p>หมวด ${S.w[0]}</p><div class="big">${S.w[1]}</div><p>จำไว้ อย่าให้คนนอกวงรู้</p>`)+btn('spyok','จำแล้ว ปิดจอ','go'):card(`${pic(G.spy.l,'calm')}<div class="big mid">ส่งเครื่องให้ ${nm(S.k)}</div><p>ดูคนเดียวนะ</p>`)+btn('see',`${nm(S.k)} พร้อมดู`,'go'))},
+spyplay(){return top_()+`<div class="time" id="t">${mmss(left())}</div><p style="text-align:center">${nm(S.turn)} เริ่มถามก่อน จะถามใครก็ได้ในวง<br>คนตอบเป็นคนถามต่อ</p><div class="card" style="background:${G.spy.c};min-height:0">${pic(G.spy.l,'smirk')}<p>ถามแบบ "ไปกับแม่ได้ไหม" ดีกว่าถามตรงๆ</p></div>${btn('spyvote','โหวตจับตัว','go')}${btn('pause',S.left!=null?'เล่นต่อ':'หยุดเวลา','alt')}`},
+spyvote(){return top_()+`<h2>ชี้พร้อมกัน</h2><p>ใครโดนชี้มากสุด แตะชื่อคนนั้น</p>`+people('acc','คนที่วงจับได้')},
+spycaught(){return top_()+card(`${pic(G.spy.l,'panic')}<div class="big mid">จับได้ ${nm(S.spy)} คือคนนอกวง</div><p>${nm(S.spy)} เดาคำได้หนึ่งครั้ง ตอบออกเสียงก่อนแตะเฉลย</p>${S.open?`<div class="big">${S.w[1]}</div>`:''}`)+(S.open?btn('spyr:0','เดาผิด คนนอกโดน','go')+btn('spyr:1','เดาถูก คนที่เหลือโดน','alt'):btn('see','เฉลยคำ','go'))},
+spyend(){return top_()+card(`${pic(G.spy.l,S.win?'laugh':'dizzy')}<div class="big mid">${S.win?'คนนอกวงชนะ':'วงนี้จับเก่ง'}</div><p>คนนอกคือ ${nm(S.spy)} และคำคือ ${S.w[1]}</p>`)+btn('start','เล่นอีกรอบ','go')},
+/* ไพ่ */
+card(){const c=S.c!=null&&CARDS[S.c%13],s=S.c!=null&&'♠♥♦♣'[S.c/13|0],n=(S.used.card||[]).length;return top_()+(c?card(`<div class="big" style="font-size:72px;line-height:1.1;color:${/[♥♦]/.test(s)?'#c2185b':'#2a0810'}">${c[0]}${s}</div><div class="big mid">${c[1]}</div><p>${c[2]}</p>`,'#fff')+(c[0]=='K'?'':people('hit','แตะคนที่โดน')+(c[0]=='A'?btn('all','โดนทั้งวง','alt'):''))+btn('cnext',`ส่งให้ ${nm((S.turn+1)%S.p.length)}`,'go'):card(`${pic(G.card.l,G.card.f)}<div class="big mid">ตาของ ${nm(S.turn)}</div><p>เหลือในสำรับ ${n||52} ใบ</p>`)+btn('cdraw','เปิดไพ่','go'))},
+/* ใบ้ */
+lip(){if(S.end||S.left!=null)return top_()+`<div class="time" id="t">${mmss(left())}</div>`+card(`<p>${S.opt.lip=='lip'?'ขยับปาก ห้ามมีเสียง':'ทำหน้าอย่างเดียว'}</p><div class="big mid">${S.w}</div>`)+`<div class="two">${btn('lskip','ข้าม','alt')}${btn('lok',`ถูก (${S.ok})`,'go')}</div>`;
+return top_()+(S.ok!=null?card(`${pic(G.lip.l,S.ok<3?'dizzy':'laugh')}<div class="big">${S.ok} ข้อ</div><p>${S.ok<3?nm(S.turn)+' ใบ้ไม่รอด':nm(S.turn)+' รอดตัว'}</p>`)+btn('lnext',`ต่อไป ${nm((S.turn+1)%S.p.length)}`,'go'):card(`${pic(G.lip.l,G.lip.f)}<div class="big mid">${nm(S.turn)} เป็นคนใบ้</div><p>ถือเครื่องหันเข้าหาตัว ให้ถึง 3 ข้อใน 60 วินาที</p>`)+btn('lgo','เริ่มจับเวลา','go'))},
+/* ชี้ตัว */
+who(){return top_()+card(`<p>ใครในวงนี้</p><div class="big mid">${S.w}</div>${S.end?`<div class="time" id="c">${Math.ceil(left()/1000)||''}</div>`:''}`)+(S.ok?people('hit','โดนชี้เยอะสุดคือ')+btn('wnext','ข้อต่อไป','go'):S.end?'':btn('wgo','นับสามแล้วชี้','go')+btn('wnext','เปลี่ยนคำถาม','alt'))},
+/* ระเบิด */
+bomb(){if(S.end)return top_()+card(`${pic(G.bomb.l,'panic','shake')}<p>หมวด</p><div class="big mid">${S.w}</div><p>ตอนนี้อยู่กับ ${nm(S.turn)}</p>`)+btn('bpass',`ตอบแล้ว ส่งให้ ${nm((S.turn+1)%S.p.length)}`,'go');
+return top_()+(S.ok?card(`${pic(G.bomb.l,'dizzy')}<div class="big">ตู้ม!</div><p>คามือ ${nm(S.turn)}</p>`,'#e8442e'):card(`${pic(G.bomb.l,'smirk')}<div class="big mid">เริ่มที่ ${nm(S.turn)}</div><p>หมวดจะขึ้นพร้อมกับจุดชนวน เปิดเสียงไว้จะลุ้นกว่า</p>`))+btn('bgo',S.ok?'จุดลูกใหม่':'จุดชนวน','go')},
+/* คุยจริง */
+deep(){return top_()+card(`<p>ถึง ${nm(S.turn)}</p><div class="big mid">${S.w}</div>`)+btn('dnext','ตอบแล้ว คนต่อไป','go')+`<div class="two">${btn('dre','ขอคำถามอื่น','alt')}${btn('dall','ให้ทั้งวงตอบข้อนี้','alt')}</div>${S.ok?'<p>วนตอบจนครบวง เริ่มจากคนที่ถูกถาม</p>':''}`},
+/* หมวดไพ่ */
+pok(){const o=S.res;return top_()+`<h2>${o?`${nm(S.dl)} ได้ ${pts(S.hand[S.dl])} แต้ม`:`ตาของ ${nm(S.turn)}`}</h2><p>${o?'เทียบกับเจ้ามือแล้วเป็นแบบนี้':`เจ้ามือคือ ${nm(S.dl)} ต่ำกว่า 5 จั่วอัตโนมัติ`}</p>`+S.hand.map((h,i)=>{const hid=!o&&i==S.dl;return `<div class="seat ${!o&&i==S.turn?'now':''}"><div><b>${nm(i)}</b><br><small>${hid?'เจ้ามือ':(isPok(h)?'ป๊อก ':'')+pts(h)+' แต้ม'+(o?i==S.dl?' เจ้ามือ':[' แพ้',' เสมอ',' ชนะ'][o[i]+1]:'')}</small></div><div class="pcs">${h.map(c=>pc(hid?null:c)).join('')}</div></div>`}).join('')+(o?S.due?dueBtn():btn('pnext','ตาใหม่ เปลี่ยนเจ้ามือ','go'):`<div class="two">${btn('pstay','พอแล้ว','alt')}${btn('phit','จั่วเพิ่ม','go')}</div>`)},
+hilo(){return top_()+card(`<p>${S.over?S.msg:`ตาของ ${nm(S.turn)} ถูกแล้ว ${S.n} จาก 3`}</p><div class="pcs" style="align-items:center">${S.old!=null?pc(S.old):''}${pc(S.c,'xl')}</div>`)+(S.due?dueBtn():S.over?nextBtn('hnext'):`<div class="two">${btn('hgo:-1','ต่ำกว่า','go')}${btn('hgo:1','สูงกว่า','go')}</div>`)},
+bus(){const b=S.b,q=[['สีอะไร',['แดง','ดำ']],['สูงหรือต่ำกว่าใบแรก',['สูงกว่า','ต่ำกว่า']],['อยู่ในหรือนอกช่วงสองใบแรก',['ในช่วง','นอกช่วง']],['ดอกอะไร',[...SU]]][b.length];return top_()+card(`<p>${nm(S.turn)} อยู่บนรถ</p><div class="pcs">${[0,1,2,3].map(i=>pc(b[i])).join('')}</div><div class="big mid" style="margin-top:14px">${S.over==1?'พลาด ลงรถ':S.over==2?'ถึงปลายทาง':`ป้าย ${b.length+1}: ${q[0]}`}</div>`)+(S.due?dueBtn():S.over?(S.over==2?people('hit','เลือกเหยื่อ'):'')+nextBtn('bnext'):`<div class="two">${q[1].map((t,i)=>btn('bus:'+i,t,'go')).join('')}</div>`)},
+race(){const w=S.pos.indexOf(6);if(!S.on)return top_()+`<h2>เลือกดอกของใครของมัน</h2><p>สุ่มไว้ให้ก่อน แตะเปลี่ยนได้</p>`+S.p.map((p,i)=>`<div style="margin:14px 0"><b>${esc(p.n)}</b><div class="row">${[...SU].map((x,j)=>btn(`bet:${i*4+j}`,x,S.bet[i]==j?'on':'')).join('')}</div></div>`).join('')+btn('rgo','เข้าซองพร้อม','go');
+return top_()+`<h2>${w>=0?SU[w]+' เข้าเส้นชัย':'ลุ้นกันไป'}</h2>`+S.pos.map((x,j)=>`<div class="lane"><svg viewBox="0 0 100 114" style="left:calc((100% - 92px)*${x/6})" aria-hidden="true">${glass(['#5b2a9d','#e8442e','#ff8a3c','#2a5d9c'][j],w==j?'laugh':w>=0?'dizzy':'panic')}</svg><b>${SU[j]}</b></div><small>${S.p.filter((_,i)=>S.bet[i]==j).map(p=>esc(p.n)).join(', ')||'ไม่มีใครเลือก'}</small>`).join('')+`<div class="pcs" style="margin-top:12px">${pc(S.c)}</div>`+(S.due?dueBtn():w>=0?btn('start','แข่งใหม่','go'):btn('rdraw','เปิดไพ่','go'))},
+slave(){const z=S.z,n=S.p.length;if(z.end)return top_()+card(`${pic(G.slave.l,'laugh')}<p>คิงคนใหม่</p><div class="big mid">${nm(z.prev[0])}</div>${z.fall!=null?`<p>${nm(z.fall)} โดนล้มคิง</p>`:''}`)+z.prev.map((i,k)=>`<div class="line"><b>${nm(i)}</b><span>${RO(k,n)}</span></div>`).join('')+(S.due?dueBtn():btn('snext','ตาต่อไป แลกไพ่','go')+btn('start','ล้างตำแหน่ง เริ่มใหม่','alt'));
+const tb=`<p>${z.msg}</p><div class="card" style="background:${G.slave.c};min-height:0;padding:16px">${z.pile?`<p style="margin-top:0">บนโต๊ะ ของ ${nm(z.by)}</p><div class="pcs">${z.pile.map(c=>pc(c)).join('')}</div>`:`<div class="big mid">โต๊ะว่าง ลงอะไรก็ได้${z.first?' แต่ต้องมี 3♣':''}</div>`}</div>`;
+if(!S.open)return top_()+`<h2>ส่งเครื่องให้ ${nm(S.turn)}</h2>`+tb+btn('see',`${nm(S.turn)} เปิดไพ่ของตัวเอง`,'go')+S.p.map((p,i)=>`<div class="line"><b>${esc(p.n)}</b><span>${z.fall===i?'โดนล้มคิง':z.out.includes(i)?'หมดมือ อันดับ '+(z.out.indexOf(i)+1):`เหลือ ${z.hand[i].length} ใบ${z.ps.includes(i)?' (ผ่าน)':''}`}</span></div>`).join('');
+const ok=canPlay(z.sel);return top_()+tb+`<h3>ไพ่ของ ${nm(S.turn)}</h3><div class="pcs hand">${z.hand[S.turn].map(c=>`<button data-a="ssel:${c}" aria-pressed="${z.sel.includes(c)}" class="pc ${isRed(c)?'red':''} ${z.sel.includes(c)?'sel':''}"><span>${RK[rk(c)]}</span><span>${SU[su(c)]}</span></button>`).join('')}</div>`+(ok?btn('splay',`ลง ${z.sel.length} ใบ`,'go'):`<p style="text-align:center">${z.sel.length?'ชุดนี้ยังลงไม่ได้':'แตะเลือกไพ่ที่จะลง'}</p>`)+(z.pile?btn('spass','ผ่าน','alt'):'')}
+};
+const pen=()=>{const e=$('pen'),x=S.q[0];e.hidden=!x;if(!x){e.innerHTML='';return}
+e.innerHTML=`<div>${x.water?card(`${pic('#7cc6e8','calm')}<div class="big mid">พักน้ำเปล่าทั้งวง</div><p>คนละแก้ว แล้วค่อยซวยกันต่อ</p>`,'#fff1d6')+btn('ok','ดื่มแล้ว','go'):card(`${pic('#e8442e',x.sip?'laugh':'panic')}<p>${nm(x.i)} โดน</p><div class="big mid">${x.t}</div>`,'#ffc928')+btn('ok','เรียบร้อย','go')+`<div class="two">${btn('swap',x.sip?'ขอเป็นภารกิจ':'เปลี่ยนภารกิจ','alt')}${btn('undo','กดผิด ยกเลิก','alt')}</div>`}</div>`;e.querySelector('button').focus({preventScroll:true})};
+let last;const show=()=>{$('app').innerHTML=V[S.v]();pen();if(last!==S.v){scrollTo(0,0);last=S.v}save()};
+
+/* ---------- ปุ่ม ---------- */
+const clear=()=>Object.assign(S,{end:null,left:null,open:0,ok:null,c:null,w:null,k:0,due:null,over:0,old:null,on:0});
+const go=v=>S.v=v;
+const deepq=()=>{S.w=pick('deep'+S.opt.deep);S.ok=0};
+const A={
+home(){clear();S.q=[];go('home')},ppl(){go('ppl')},
+score(){S.from=S.v;if(S.end&&S.left==null&&S.v!='bomb')S.left=left();go('score')},
+back(){go(S.from||'home');if(S.left!=null&&(S.v=='lip'||S.v=='who'))run(S.left/1000)},
+zero(){S.p.forEach(p=>p.s=0);S.tot=0},mood(m){S.mood=m},mode(m){S.mode=m},
+open(k){clear();S.g=k;go('intro')},rand(){const k=Object.keys(G).filter(k=>S.p.length>=G[k].min&&S.p.length<=(G[k].max||99)&&inMood(G[k]));const z=k.length?k:Object.keys(G);A.open(z[R(z.length)])},
+drv(i){S.p[i].d=+!S.p[i].d},del(i){if(S.p.length>2)S.p.splice(i,1);S.turn=0},
+mins(m){S.opt.mins=+m},lipm(k){S.opt.lip=k},deepm(k){S.opt.deep=+k},
+start(){clear();S.turn=R(S.p.length);
+if(S.g=='ban'){S.w=S.p.map(()=>pick('ban'));S.sl=S.p.map(()=>0);S.run=0;go('banset')}
+else if(S.g=='spy'){S.w=D.spy[draw('spy',D.spy.length)];S.spy=R(S.p.length);go('spyset')}
+else{if(S.g=='who')S.w=pick('who');if(S.g=='deep')deepq();
+if(S.g=='pok'){S.dl=S.turn;pdeal()}if(S.g=='hilo'){S.dk=shuf();S.c=deal();S.n=0}if(S.g=='bus'){S.dk=shuf();S.b=[]}
+if(S.g=='slave'){S.z=null;sdeal()}
+if(S.g=='race'){S.dk=shuf();S.pos=[0,0,0,0];S.bet=S.p.map(()=>R(4))}go(S.g)}},
+see(){S.open=1},
+banok(){S.open=0;if(S.run){S.end=Date.now()+S.left;S.left=null;go('banplay')}else if(++S.k>=S.p.length){S.run=1;run(S.opt.mins*60);go('banplay')}},
+banre(){S.w[S.k]=pick('ban')},
+peek(i){S.left=left();S.k=+i;S.open=0;go('banset')},
+slip(i){S.sl[i]++;S.left=left();hit(+i);S.q[S.q.findIndex(q=>q.i==i)].old=S.w[i];S.w[i]=pick('ban');S.k=+i;S.open=0;go('banset')},
+pause(){if(S.left!=null){S.end=Date.now()+S.left;S.left=null}else S.left=left()},
+banend(){S.end=S.left=null;go('banend')},
+spyok(){S.open=0;if(++S.k>=S.p.length){run(S.opt.mins*60);go('spyplay')}},
+spyvote(){S.end=S.left=null;go('spyvote')},
+acc(i){if(+i==S.spy){S.open=0;go('spycaught')}else A.spyr(1)},
+spyr(w){S.win=+w;go('spyend');hit(...(S.win?S.p.map((_,i)=>i).filter(i=>i!=S.spy):[S.spy]))},
+cdraw(){S.c=draw('card',52);beep(500);if(S.c%13==12){const p=S.p[S.turn];p.s=Math.max(0,p.s-1)}},cnext(){S.c=null;next()},
+hit(i){hit(+i)},all(){hit(...S.p.keys())},
+lgo(){S.ok=0;S.w=pick(S.opt.lip);run(60)},lok(){S.ok++;beep(880);S.w=pick(S.opt.lip)},lskip(){S.w=pick(S.opt.lip)},lnext(){S.ok=null;next()},
+wgo(){run(3);beep(500)},wnext(){S.ok=S.end=null;S.w=pick('who')},
+bgo(){if(S.ok)next();S.ok=0;S.w=pick('bomb');run(18+R(38));beep(400)},bpass(){next();beep(600)},
+dnext(){next();deepq()},dre(){deepq()},dall(){S.ok=1},
+due(){const d=S.due;S.due=null;hit(...d)},
+phit(){S.hand[S.turn].push(deal());beep(500);padv()},pstay(){padv()},pnext(){S.dl=(S.dl+1)%S.p.length;pdeal()},
+hgo(d){S.old=S.c;S.c=deal();const x=rk(S.c)-rk(S.old);beep(500);if(x*d<0){S.over=1;S.msg='พลาด';S.due=[S.turn]}else if(++S.n==3){S.over=1;S.msg=`${nm(S.turn)} รอด ถูกครบ 3 ใบ`}},
+hnext(){next();S.over=S.n=0;S.old=null},
+bus(a){const b=S.b,c=deal(),x=rk(c),n=b.length;a=+a;beep(500);let ok;if(n==0)ok=isRed(c)==!a;else if(n==1)ok=a?x<rk(b[0]):x>rk(b[0]);else if(n==2){const lo=Math.min(rk(b[0]),rk(b[1])),hi=Math.max(rk(b[0]),rk(b[1]));ok=a?x<lo||x>hi:x>lo&&x<hi}else ok=su(c)==a;b.push(c);if(!ok){S.over=1;S.due=[S.turn]}else if(n==3)S.over=2},
+bnext(){next();S.over=0;S.b=[]},
+bet(v){S.bet[v>>2]=v&3},rgo(){S.on=1},
+ssel(c){const z=S.z;c=+c;z.sel=z.sel.includes(c)?z.sel.filter(x=>x!=c):z.sel.length&&rk(z.sel[0])!=rk(c)?[c]:[...z.sel,c]},
+spass(){const z=S.z,i=S.turn;z.ps.push(i);z.msg=`${nm(i)} ผ่าน`;sadv(i)},
+splay(){const z=S.z,i=S.turn;if(!canPlay(z.sel))return;z.pile=z.sel;z.by=i;z.first=0;z.hand[i]=z.hand[i].filter(c=>!z.sel.includes(c));z.msg=`${nm(i)} ลง ${z.sel.length} ใบ`;beep(500);
+if(!z.hand[i].length){z.out.push(i);z.msg+=' หมดมือแล้ว';if(z.out.length==1&&z.king!=null&&z.king!=i){z.fall=z.king;z.msg+=` ล้มคิง ${nm(z.king)}`}}
+const a=[...S.p.keys()].filter(alive);if(a.length<2){z.prev=[...z.out,...a,...(z.fall!=null?[z.fall]:[])];z.end=1;S.due=[z.prev.at(-1)];S.open=0}else sadv(i)},
+snext(){sdeal()},
+rdraw(){S.c=deal();beep(500);const j=su(S.c);if(++S.pos[j]==6){const o=S.bet.filter(b=>b!=j),m=Math.min(...o.map(b=>S.pos[b])),l=[...S.bet.keys()].filter(i=>S.bet[i]!=j&&S.pos[S.bet[i]]==m);S.due=l.length?l:null}},
+ok(){S.q.shift()},swap(){const q=S.q[0];q.sip=0;q.t=pick('job')},
+undo(){const q=S.q.shift();S.p[q.i].s=Math.max(0,S.p[q.i].s-1);if(S.v=='banset'&&q.old){S.sl[q.i]--;S.w[q.i]=q.old;S.end=Date.now()+S.left;S.left=null;go('banplay')}}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const[a,x]=b.dataset.a.split(':');A[a](x);show()});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.n){S.p[t.dataset.n].n=t.value.trim()||'คนที่ '+(+t.dataset.n+1);save()}else if(t.id=='new')S.draft=t.value});
+document.addEventListener('submit',e=>{e.preventDefault();const n=$('new').value.trim();if(!n||S.p.length>=12)return;S.p.push({n,d:0,s:0});S.draft='';show();$('new').focus()});
+let sec;setInterval(()=>{if(!S.end||S.left!=null||S.v=='score')return;const l=left(),s=Math.ceil(l/1000);
+if(l<=0){S.end=null;buzz();if(S.v=='banplay')go('banend');else if(S.v=='spyplay')go('spyvote');else if(S.v=='lip'){if(S.ok<3)hit(S.turn)}else if(S.v=='who')S.ok=1;else if(S.v=='bomb'){S.ok=1;hit(S.turn)}show();return}
+const t=$('t');if(t)t.textContent=mmss(l);const c=$('c');if(c)c.textContent=s;
+if(s!==sec){sec=s;if(S.v=='bomb'||S.v=='who'||s<=5)beep(S.v=='bomb'?220:500,.05)}},100);
+const boot=d=>{try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}if(d&&d.S)Object.assign(S,d.S);show()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>

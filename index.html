@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>วงนี้มีเรื่อง</title>
-<meta name="claude:search" content="เกมปาร์ตี้ภาษาไทยสำหรับเล่นกับเพื่อนในร้านเหล้า ใช้มือถือเครื่องเดียวส่งวนกัน มี 13 เกม: บัดดี้ คำบนหัว คนนอกวง ใบ้ไร้เสียง ชี้ตัว ระเบิดเวลา คุยกันจริงๆ และหมวดไพ่ ได้แก่ ไพ่พาซวย ป๊อกเด้ง สูงต่ำ ขึ้นรถเมล์ ม้าแข่ง สลาฟ เลือกตามมู้ดได้ มีบทลงโทษแบบจิบหรือภารกิจ โหมดคนขับ และกระดานคะแนน หน้าตาเป็นแก้วน้ำมีหน้าบนพื้นสีแดงเข้ม Thai party game, forbidden word, spy, truth questions.">
+<meta name="claude:search" content="เกมปาร์ตี้ภาษาไทยสำหรับเล่นกับเพื่อนในร้านเหล้า ใช้มือถือเครื่องเดียวส่งวนกัน มี 13 เกม: บัดดี้รู้ใจ คำบนหัว คนนอกวง ใบ้ไร้เสียง ชี้ตัว ระเบิดเวลา คุยกันจริงๆ และหมวดไพ่ ได้แก่ ไพ่พาซวย ป๊อกเด้ง สูงต่ำ ขึ้นรถเมล์ ม้าแข่ง สลาฟ เลือกตามมู้ดได้ มีโหมดบัดดี้จับคู่ก่อนเริ่ม ใครโดนคู่โดนด้วย มีบทลงโทษแบบจิบหรือภารกิจ โหมดคนขับ และกระดานคะแนน หน้าตาเป็นแก้วน้ำมีหน้าบนพื้นสีแดงเข้ม Thai party game, forbidden word, spy, truth questions.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600&family=Kanit:wght@600;800&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#4a0f1c;--deep:#330812;--ink:#fff1d6;--dk:#2a0810;--y:#ffc928;--r:#e8442e}
@@ -52,6 +52,10 @@ ol{padding-left:24px;margin:10px 0}li{margin:7px 0}
 .pc.xl{width:104px;height:146px;font-size:44px;border-radius:16px}.pc.red{color:#c2185b}.pc.bk{background:repeating-linear-gradient(45deg,#c2185b 0 6px,#e8442e 6px 12px)}
 button.pc{padding:0;width:50px;height:70px}.pc.sel{outline:4px solid var(--y);transform:translateY(-6px)}.hand{row-gap:12px;margin:14px 0}
 .tiles svg.w2{width:104px}.card svg.w2{width:180px}.hs{color:#f06f8f;letter-spacing:2px;font-size:20px}.hs i{font-style:normal;opacity:.25;color:var(--ink)}
+.bdy{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--deep);border-radius:20px;padding:12px 16px}.bdy.on{background:var(--ink);color:var(--dk)}.bdy svg{width:84px;flex:none}.bdy>span{flex:1}.bdy b{display:block;font-size:20px;font-weight:800}.bdy small{font:400 14px/1.4 "IBM Plex Sans Thai",sans-serif;display:block}
+.sw{flex:none!important;width:54px;height:32px;border-radius:16px;background:#ffffff40;position:relative}.sw::after{content:'';position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}.on>.sw{background:var(--r)}.on>.sw::after{left:26px}
+.duo{display:flex;align-items:center;gap:6px;background:#f58aa5;color:var(--dk);border-radius:18px;padding:8px;margin:10px 0}.duo button{flex:1;background:#fff1d6;padding:10px 6px;font-size:18px;font-weight:800;overflow-wrap:anywhere}.duo button.sel{background:var(--y);outline:3px solid var(--dk)}.duo i{font-style:normal;color:#b3122f;font-size:22px}
+.bs{text-align:center;font-size:14px;margin-top:22px;opacity:.85}.bs span{display:inline-block;margin:0 6px}
 .lane{position:relative;height:66px;background:var(--deep);border-radius:14px;margin:8px 0;border-right:8px solid var(--y)}
 .lane svg{position:absolute;bottom:4px;width:46px;height:auto;transition:left .3s}.lane b{position:absolute;right:12px;top:14px;font-size:26px}
 .seat{border-radius:16px;padding:10px 12px;margin:8px 0;background:var(--deep);display:flex;align-items:center;justify-content:space-between;gap:10px}.seat.now{outline:3px solid var(--y)}.seat .pcs{flex:none;flex-wrap:nowrap}
@@ -88,7 +92,7 @@ const CARDS=[
 
 /* ---------- เกม ---------- */
 const G={
-bud:{n:'บัดดี้',s:'สุ่มคู่ วัดใจ พลาดโดนทั้งคู่',m:'ขำ',c:'#f58aa5',l:'#e8442e',f:'laugh',min:4,h:['สุ่มจับคู่บัดดี้ให้ทั้งวง ถ้าเป็นเลขคี่จะมีหนึ่งทีมสามคน','ผลัดกันทีละคู่ เจอโจทย์ 3 แบบ: ใจตรงกัน รู้ใจบัดดี้ และโชว์คู่','ตอบพร้อมกันตอนนับสามจบ ตรงกันได้ 1 หัวใจ ไม่ตรงโดนทั้งคู่','คู่แรกที่ได้ 5 หัวใจเป็นคู่แท้ประจำวง']},
+bud:{n:'บัดดี้รู้ใจ',s:'สุ่มคู่ วัดใจ พลาดโดนทั้งคู่',m:'ขำ',c:'#f58aa5',l:'#e8442e',f:'laugh',min:4,h:['สุ่มจับคู่บัดดี้ให้ทั้งวง ถ้าเป็นเลขคี่จะมีหนึ่งทีมสามคน','ผลัดกันทีละคู่ เจอโจทย์ 3 แบบ: ใจตรงกัน รู้ใจบัดดี้ และโชว์คู่','ตอบพร้อมกันตอนนับสามจบ ตรงกันได้ 1 หัวใจ ไม่ตรงโดนทั้งคู่','คู่แรกที่ได้ 5 หัวใจเป็นคู่แท้ประจำวง']},
 ban:{n:'คำบนหัว',s:'ห้ามพูดคำที่เพื่อนเห็น แต่คุณไม่เห็น',m:'ปั่น',c:'#ffc928',l:'#e8442e',f:'smirk',min:2,h:['ทีละคนหลับตา ให้เพื่อนคนอื่นดูคำของคนนั้น','คุยกันปกติ หลอกให้เพื่อนพูดคำของตัวเองออกมา','ใครหลุดพูด แตะ "หลุด" แล้วได้คำใหม่ หมดเวลา ใครหลุดน้อยสุดชนะ']},
 spy:{n:'คนนอกวง',s:'ทุกคนรู้คำเดียวกัน ยกเว้นหนึ่งคน',m:'จริงจัง',c:'#7cc6e8',l:'#2a5d9c',f:'cool',min:3,h:['ส่งเครื่องวน แอบดูคำทีละคน หนึ่งคนจะเป็นคนนอกวง','ผลัดกันถามตอบเรื่องคำนั้น อย่าใบ้ชัดเกินจนคนนอกเดาได้','โหวตจับตัว ถ้าจับถูก คนนอกยังมีสิทธิ์เดาคำหนึ่งครั้ง']},
 card:{n:'ไพ่พาซวย',s:'เปิดไพ่ รับกรรมตามเลข',m:'ขำ',c:'#ff9eb5',l:'#c2185b',f:'dizzy',min:2,h:['ผลัดกันเปิดไพ่จากสำรับ 52 ใบ','ทำตามกติกาของเลขที่ได้','แตะชื่อคนที่โดน แล้วส่งต่อ']},
@@ -123,9 +127,9 @@ const sadv=i=>{const z=S.z,n=S.p.length;S.open=0;z.sel=[];for(let k=1;k<n;k++){c
 let l=z.by;while(!alive(l))l=(l+1)%n;z.pile=null;z.ps=[];S.turn=l;z.msg+=` จบกอง ${nm(l)} เริ่มใหม่`};
 const RO=(k,n)=>k==0?'คิง':k==n-1?'สลาฟ':n>3&&k==1?'ควีน':n>3&&k==n-2?'รองสลาฟ':'ประชาชน';
 const tn=t=>t.map(nm).join(' + '),hs=n=>`<span class="hs" role="img" aria-label="${n} หัวใจ">${'♥'.repeat(n)}<i>${'♥'.repeat(5-n)}</i></span>`;
-const bpair=()=>{const u=[...S.p.keys()];for(let i=u.length-1;i;i--){const j=R(i+1);[u[i],u[j]]=[u[j],u[i]]}const t=[];while(u.length>1)t.push(u.splice(0,2));if(u.length)t.at(-1).push(u[0]);S.z={t,h:t.map(()=>0),i:0,n:0,ph:'pair'}};
+const bpair=f=>{const t=S.bd?(f?S.bp=mkPairs(pairs()):pairs()):mkPairs(f&&S.z?.t);S.z={t:t.map(x=>[...x]),h:t.map(()=>0),i:0,n:0,ph:'pair'}};
 const bq=()=>{const z=S.z,t=z.t[z.i];z.k=['bsame','bknow','bduo'][z.n++%z.t.length==0?z.kk=((z.kk??-1)+1)%3:z.kk];z.q=pick(z.k);z.w=t[R(t.length)];z.ph='q'};
-const nextBtn=a=>btn(a,`ส่งให้ ${nm((S.turn+1)%S.p.length)}`,'go'),dueBtn=()=>btn('due',`รับกรรม: ${S.due.map(nm).join(', ')}`,'go');
+const nextBtn=a=>btn(a,`ส่งให้ ${nm((S.turn+1)%S.p.length)}`,'go'),dueBtn=()=>btn('due',`รับกรรม: ${S.due.map(nm).join(', ')}${bdOn()?' และบัดดี้':''}`,'go');
 
 /* ---------- ตัวละครแก้ว ---------- */
 const E={
@@ -146,13 +150,21 @@ const hero=`<svg viewBox="0 0 400 196" role="img" aria-label="แก้วสา
 
 /* ---------- สถานะ ---------- */
 const KEY='wong-v1';
-let S={v:'home',p:['ตัวตึง','คนมาสาย','คนชวน','เจ้าภาพ'].map(n=>({n,d:0,s:0})),mood:'ทั้งหมด',mode:'sip',used:{},turn:0,tot:0,q:[],opt:{mins:5,lip:'lip',deep:0}};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({p:S.p,mode:S.mode,used:S.used,tot:S.tot,opt:S.opt}))}catch{}};
+let S={v:'home',p:['ตัวตึง','คนมาสาย','คนชวน','เจ้าภาพ'].map(n=>({n,d:0,s:0})),mood:'ทั้งหมด',mode:'sip',bd:1,bp:null,used:{},turn:0,tot:0,q:[],opt:{mins:5,lip:'lip',deep:0}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({p:S.p,mode:S.mode,used:S.used,tot:S.tot,opt:S.opt,bd:S.bd,bp:S.bp}))}catch{}};
 const draw=(k,n)=>{let u=S.used[k];if(!u||!u.length||u.some(x=>x>=n)){u=[...Array(n).keys()];for(let i=n-1;i;i--){const j=R(i+1);[u[i],u[j]]=[u[j],u[i]]}S.used[k]=u}return u.pop()};
 const pick=k=>D[k][draw(k,D[k].length)];
 const nm=i=>esc(S.p[i]?.n||'');
 const next=()=>S.turn=(S.turn+1)%S.p.length;
-const hit=(...a)=>{for(const i of a){const p=S.p[i];p.s++;S.tot++;const sip=!p.d&&(S.mode=='sip'||S.mode=='mix'&&R(2));S.q.push({i,sip:+!!sip,t:sip?'จิบ 1 อึก':pick('job')});if(S.tot%8==0)S.q.push({water:1})}buzz()};
+/* โหมดบัดดี้: ใครโดน คู่โดนด้วย เกมใน NB ไม่ใช้ */
+const NB={spy:'เกมนี้หนึ่งคนสู้ทั้งวง จึงไม่ใช้โหมดบัดดี้',deep:'เกมนี้ไม่มีบทลงโทษ จึงไม่ใช้โหมดบัดดี้'};
+const bdOn=()=>!!(S.bd&&S.p.length>3&&S.g&&!NB[S.g]);
+const pkey=t=>t.map(x=>[...x].sort((a,b)=>a-b).join('-')).sort().join('|');
+const mkPairs=old=>{let t;for(let n=0;n<30;n++){const u=[...S.p.keys()];for(let i=u.length-1;i;i--){const j=R(i+1);[u[i],u[j]]=[u[j],u[i]]}t=[];while(u.length>1)t.push(u.splice(0,2));if(u.length)t.at(-1).push(u[0]);if(!old||pkey(t)!=pkey(old))break}return t};
+const okPairs=()=>Array.isArray(S.bp)&&S.bp.flat().sort((a,b)=>a-b).join()==[...S.p.keys()].join();
+const pairs=()=>okPairs()?S.bp:S.bp=mkPairs(),mates=i=>pairs().find(t=>t.includes(i)).filter(x=>x!=i);
+const give=(i,b,g)=>{const p=S.p[i];p.s++;S.tot++;const sip=!p.d&&(S.mode=='sip'||S.mode=='mix'&&R(2));S.q.push({i,b,g,sip:+!!sip,t:sip?'จิบ 1 อึก':pick('job')});if(S.tot%8==0)S.q.push({water:1})};
+const hit=(...a)=>{const m=[...new Set(a)],seen=new Set(m),g=S.hid=(S.hid||0)+1;for(const i of m){give(i,null,g);if(bdOn())for(const j of mates(i))if(!seen.has(j)){seen.add(j);give(j,i,g)}}buzz()};
 let ac;const beep=(f,d=.08)=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.value=.12;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch{}};
 const buzz=()=>{beep(140,.35);try{navigator.vibrate?.(200)}catch{}};
 const left=()=>S.left??Math.max(0,(S.end||0)-Date.now()),mmss=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -167,6 +179,7 @@ const V={
 home(){const gs=Object.entries(G).filter(([,g])=>inMood(g));
 return `<div class="hero"><h1>วงนี้มีเรื่อง</h1><p>13 เกม เครื่องเดียว ส่งวนทั้งโต๊ะ</p>${hero}</div>
 <section><h3>คืนนี้มู้ดไหน</h3><div class="row">${['ทั้งหมด','ขำ','ปั่น','จริงจัง','ไพ่'].map(m=>btn('mood:'+m,m,m==S.mood?'on':'')).join('')}</div></section>
+<section><button data-a="bd" role="switch" aria-checked="${!!S.bd}" class="bdy ${S.bd?'on':''}">${G.bud.p}<span><b>โหมดบัดดี้</b><small>${S.p.length>3?'จับคู่ก่อนเริ่ม ใครโดน คู่โดนด้วย':'ต้องมี 4 คนขึ้นไป ตอนนี้มี '+S.p.length+' คน'}</small></span><span class="sw"></span></button></section>
 <section class="tiles">${gs.map(([k,g])=>`<button data-a="open:${k}" style="background:${g.c}">${g.p||pic(g.l,g.f)}<b>${g.n}</b><span>${g.s}</span></button>`).join('')}<button data-a="rand" style="background:#e8442e;color:#fff1d6">${pic('#ffc928','dizzy')}<b>สุ่มให้หน่อย</b><span>เลือกไม่ถูก ให้แก้วเลือก</span></button></section>
 <section><h3>ใครอยู่ในวง (${S.p.length} คน)</h3><p>${S.p.map(p=>esc(p.n)+(p.d?' (ขับรถ)':'')).join(', ')}</p><div class="two">${btn('ppl','แก้รายชื่อ','alt')}${btn('score','กระดานแต้มซวย','alt')}</div></section>
 <section><h3>โดนแล้วต้องทำอะไร</h3><div class="row">${[['sip','จิบ'],['job','ภารกิจ ไม่ดื่ม'],['mix','สุ่มทั้งคู่']].map(([k,t])=>btn('mode:'+k,t,k==S.mode?'on':'')).join('')}</div><p><small>คนขับรถได้ภารกิจแทนเสมอ จิบเป็นน้ำเปล่าหรือน้ำอัดลมก็ได้ วงเหล้าเฉพาะอายุ 20 ปีขึ้นไป</small></p></section>`},
@@ -177,7 +190,8 @@ intro(){const g=G[S.g],few=S.p.length<g.min||S.p.length>g.max,o=S.opt;return `<d
 ${S.g=='ban'||S.g=='spy'?`<h3>เวลา</h3><div class="row" style="margin-top:8px">${[3,5,8].map(m=>btn('mins:'+m,m+' นาที',o.mins==m?'on':'')).join('')}</div>`:''}
 ${S.g=='lip'?`<h3>แบบไหนดี</h3><div class="row" style="margin-top:8px">${[['lip','อ่านปาก'],['face','ทายหน้า']].map(([k,t])=>btn('lipm:'+k,t,o.lip==k?'on':'')).join('')}</div>`:''}
 ${S.g=='deep'?`<h3>ลึกแค่ไหน</h3><div class="row" style="margin-top:8px">${['เบาๆ','เริ่มคิด','เปิดใจ'].map((t,k)=>btn('deepm:'+k,t,o.deep==k?'on':'')).join('')}</div>`:''}
-${few?`<p>เกมนี้เล่น${g.max?` ${g.min} ถึง ${g.max} คน`:`อย่างน้อย ${g.min} คน`} ตอนนี้มี ${S.p.length} คน</p>${btn('ppl','แก้รายชื่อ','go')}`:btn('start','เริ่มเลย','go')}`},
+${few?`<p>เกมนี้เล่น${g.max?` ${g.min} ถึง ${g.max} คน`:`อย่างน้อย ${g.min} คน`} ตอนนี้มี ${S.p.length} คน</p>${btn('ppl','แก้รายชื่อ','go')}`:(NB[S.g]?`<p><small>${NB[S.g]}</small></p>`:S.p.length>3&&S.g!='bud'?`<div class="line"><span>โหมดบัดดี้: ใครโดน คู่โดนด้วย</span>${btn('bd',S.bd?'เปิดอยู่':'ปิดอยู่',S.bd?'on':'')}</div>`:'')+btn('go1','เริ่มเลย','go')}`},
+pair(){return `<div class="bar">${btn('open:'+S.g,'‹ กลับ')}</div><h2>จับบัดดี้ก่อนเริ่ม</h2><p>ใครโดน บัดดี้โดนด้วย อยากเปลี่ยนคู่ แตะสองชื่อเพื่อสลับกัน</p>${pairs().map(t=>`<div class="duo">${t.map(i=>btn('bsw:'+i,nm(i),S.ps===i?'sel':'')).join('<i aria-hidden="true">♥</i>')}</div>`).join('')}${btn('start','เริ่ม'+G[S.g].n,'go')}<div class="two">${btn('bnew','สุ่มคู่ใหม่','alt')}${btn('bdoff','เล่นแบบไม่มีบัดดี้','alt')}</div>`},
 /* คำบนหัว */
 banset(){return top_()+(S.open?card(`<p>คำของ ${nm(S.k)}</p><div class="big">${esc(S.w[S.k])}</div>`)+btn('banok','จำได้แล้ว ปิดจอ','go')+btn('banre','เปลี่ยนคำ','alt'):card(`${pic(G.ban.l,'calm')}<div class="big mid">${nm(S.k)} หลับตาก่อน</div><p>แล้วหันจอให้คนอื่นดู</p>`)+btn('see',`${nm(S.k)} หลับตาแล้ว เปิดคำ`,'go'))},
 banplay(){return top_()+`<div class="time" id="t">${mmss(left())}</div><p style="text-align:center">คุยกันได้เลย ใครหลุดพูดคำตัวเอง แตะหลุด</p>${S.p.map((p,i)=>`<div class="line"><b>${esc(p.n)} <small>หลุด ${S.sl[i]} ครั้ง</small></b>${btn('peek:'+i,'ดูคำ')}${btn('slip:'+i,'หลุด','on')}</div>`).join('')}<p><small>ลืมคำของใคร แตะ "ดูคำ" โดยให้เจ้าตัวหันหน้าหนีก่อน</small></p><div class="two">${btn('pause',S.left!=null?'เล่นต่อ':'หยุดเวลา','alt')}${btn('banend','จบเกม','alt')}</div>`},
@@ -189,7 +203,7 @@ spyvote(){return top_()+`<h2>ชี้พร้อมกัน</h2><p>ใคร�
 spycaught(){return top_()+card(`${pic(G.spy.l,'panic')}<div class="big mid">จับได้ ${nm(S.spy)} คือคนนอกวง</div><p>${nm(S.spy)} เดาคำได้หนึ่งครั้ง ตอบออกเสียงก่อนแตะเฉลย</p>${S.open?`<div class="big">${S.w[1]}</div>`:''}`)+(S.open?btn('spyr:0','เดาผิด คนนอกโดน','go')+btn('spyr:1','เดาถูก คนที่เหลือโดน','alt'):btn('see','เฉลยคำ','go'))},
 spyend(){return top_()+card(`${pic(G.spy.l,S.win?'laugh':'dizzy')}<div class="big mid">${S.win?'คนนอกวงชนะ':'วงนี้จับเก่ง'}</div><p>คนนอกคือ ${nm(S.spy)} และคำคือ ${S.w[1]}</p>`)+btn('start','เล่นอีกรอบ','go')},
 /* ไพ่ */
-card(){const c=S.c!=null&&CARDS[S.c%13],s=S.c!=null&&'♠♥♦♣'[S.c/13|0],n=(S.used.card||[]).length;return top_()+(c?card(`<div class="big" style="font-size:72px;line-height:1.1;color:${/[♥♦]/.test(s)?'#c2185b':'#2a0810'}">${c[0]}${s}</div><div class="big mid">${c[1]}</div><p>${c[2]}</p>`,'#fff')+(c[0]=='K'?'':people('hit','แตะคนที่โดน')+(c[0]=='A'?btn('all','โดนทั้งวง','alt'):''))+btn('cnext',`ส่งให้ ${nm((S.turn+1)%S.p.length)}`,'go'):card(`${pic(G.card.l,G.card.f)}<div class="big mid">ตาของ ${nm(S.turn)}</div><p>เหลือในสำรับ ${n||52} ใบ</p>`)+btn('cdraw','เปิดไพ่','go'))},
+card(){const c=S.c!=null&&(S.c%13==7&&bdOn()?['8','สลับบัดดี้','สุ่มจับคู่ใหม่ทั้งวงแล้ว ดูคู่ใหม่ด้านล่าง']:CARDS[S.c%13]),s=S.c!=null&&'♠♥♦♣'[S.c/13|0],n=(S.used.card||[]).length;return top_()+(c?card(`<div class="big" style="font-size:72px;line-height:1.1;color:${/[♥♦]/.test(s)?'#c2185b':'#2a0810'}">${c[0]}${s}</div><div class="big mid">${c[1]}</div><p>${c[2]}</p>`,'#fff')+(c[0]=='K'||c[1]=='สลับบัดดี้'?'':people('hit','แตะคนที่โดน')+(c[0]=='A'?btn('all','โดนทั้งวง','alt'):''))+btn('cnext',`ส่งให้ ${nm((S.turn+1)%S.p.length)}`,'go'):card(`${pic(G.card.l,G.card.f)}<div class="big mid">ตาของ ${nm(S.turn)}</div><p>เหลือในสำรับ ${n||52} ใบ</p>`)+btn('cdraw','เปิดไพ่','go'))},
 /* ใบ้ */
 lip(){if(S.end||S.left!=null)return top_()+`<div class="time" id="t">${mmss(left())}</div>`+card(`<p>${S.opt.lip=='lip'?'ขยับปาก ห้ามมีเสียง':'ทำหน้าอย่างเดียว'}</p><div class="big mid">${S.w}</div>`)+`<div class="two">${btn('lskip','ข้าม','alt')}${btn('lok',`ถูก (${S.ok})`,'go')}</div>`;
 return top_()+(S.ok!=null?card(`${pic(G.lip.l,S.ok<3?'dizzy':'laugh')}<div class="big">${S.ok} ข้อ</div><p>${S.ok<3?nm(S.turn)+' ใบ้ไม่รอด':nm(S.turn)+' รอดตัว'}</p>`)+btn('lnext',`ต่อไป ${nm((S.turn+1)%S.p.length)}`,'go'):card(`${pic(G.lip.l,G.lip.f)}<div class="big mid">${nm(S.turn)} เป็นคนใบ้</div><p>ถือเครื่องหันเข้าหาตัว ให้ถึง 3 ข้อใน 60 วินาที</p>`)+btn('lgo','เริ่มจับเวลา','go'))},
@@ -203,7 +217,7 @@ deep(){return top_()+card(`<p>ถึง ${nm(S.turn)}</p><div class="big mid">${
 bud(){const z=S.z,t=z.t[z.i];
 if(z.ph=='pair')return top_()+`<h2>บัดดี้คืนนี้</h2><p>คู่ใครคู่มัน โดนก็โดนด้วยกัน</p>`+z.t.map(x=>`<div class="card" style="background:${G.bud.c};min-height:0;padding:14px;margin:10px 0"><div class="big" style="font-size:24px">${tn(x)}</div></div>`).join('')+btn('bstart','ลุยเลย','go')+btn('bshuf','สลับคู่ใหม่','alt');
 const board=z.t.map((x,i)=>`<div class="line"><b>${tn(x)}</b>${hs(z.h[i])}</div>`).join('');
-if(z.ph=='end')return top_()+card(`${G.bud.p}<p>คู่แท้ประจำวง</p><div class="big mid">${tn(t)}</div>`)+board+btn('start','จับคู่ใหม่ เล่นอีกรอบ','go');
+if(z.ph=='end')return top_()+card(`${G.bud.p}<p>คู่แท้ประจำวง</p><div class="big mid">${tn(t)}</div>`)+board+btn('start','เล่นอีกรอบ','go');
 const duo=z.k=='bduo',nq=esc(z.q).replace(/@/g,()=>nm(z.w));
 return top_()+card(`<p><b>${tn(t)}</b><br>${{bsame:'ใจตรงกัน: เลือกหนึ่งอย่าง',bknow:'รู้ใจบัดดี้: ตอบเรื่องเดียวกัน',bduo:'โชว์คู่: ทั้งวงตัดสิน'}[z.k]}</p><div class="big mid">${nq}</div>${z.ph=='cnt'?`<div class="time" id="c">${Math.ceil(left()/1000)}</div>`:z.ph=='judge'?`<p>${duo?'หมดเวลา ทั้งวงว่ายังไง':'ตอบพร้อมกันเดี๋ยวนี้'}</p>`:`<p>${duo?'มีเวลา 20 วินาที':'คิดในใจ ห้ามส่งซิก'}</p>`}`)+(z.ph=='q'?btn('bcnt',duo?'เริ่มโชว์':'นับสามแล้วตอบพร้อมกัน','go')+btn('bre','เปลี่ยนโจทย์','alt'):z.ph=='judge'||duo?`<div class="two">${btn('bno',duo?'ไม่ผ่าน':'ไม่ตรง','alt')}${btn('byes',duo?'ผ่าน':'ตรงกัน','go')}</div>`:'')+`<section>${board}</section>`},
 /* หมวดไพ่ */
@@ -218,11 +232,11 @@ if(!S.open)return top_()+`<h2>ส่งเครื่องให้ ${nm(S.tur
 const ok=canPlay(z.sel);return top_()+tb+`<h3>ไพ่ของ ${nm(S.turn)}</h3><div class="pcs hand">${z.hand[S.turn].map(c=>`<button data-a="ssel:${c}" aria-pressed="${z.sel.includes(c)}" class="pc ${isRed(c)?'red':''} ${z.sel.includes(c)?'sel':''}"><span>${RK[rk(c)]}</span><span>${SU[su(c)]}</span></button>`).join('')}</div>`+(ok?btn('splay',`ลง ${z.sel.length} ใบ`,'go'):`<p style="text-align:center">${z.sel.length?'ชุดนี้ยังลงไม่ได้':'แตะเลือกไพ่ที่จะลง'}</p>`)+(z.pile?btn('spass','ผ่าน','alt'):'')}
 };
 const pen=()=>{const e=$('pen'),x=S.q[0];e.hidden=!x;if(!x){e.innerHTML='';return}
-e.innerHTML=`<div>${x.water?card(`${pic('#7cc6e8','calm')}<div class="big mid">พักน้ำเปล่าทั้งวง</div><p>คนละแก้ว แล้วค่อยซวยกันต่อ</p>`,'#fff1d6')+btn('ok','ดื่มแล้ว','go'):card(`${pic('#e8442e',x.sip?'laugh':'panic')}<p>${nm(x.i)} โดน</p><div class="big mid">${x.t}</div>`,'#ffc928')+btn('ok','เรียบร้อย','go')+`<div class="two">${btn('swap',x.sip?'ขอเป็นภารกิจ':'เปลี่ยนภารกิจ','alt')}${btn('undo','กดผิด ยกเลิก','alt')}</div>`}</div>`;e.querySelector('button').focus({preventScroll:true})};
-let last;const show=()=>{$('app').innerHTML=V[S.v]();pen();if(last!==S.v){scrollTo(0,0);last=S.v}save()};
+e.innerHTML=`<div>${x.water?card(`${pic('#7cc6e8','calm')}<div class="big mid">พักน้ำเปล่าทั้งวง</div><p>คนละแก้ว แล้วค่อยซวยกันต่อ</p>`,'#fff1d6')+btn('ok','ดื่มแล้ว','go'):card(`${x.b!=null?G.bud.p:pic('#e8442e',x.sip?'laugh':'panic')}<p>${x.b!=null?`บัดดี้ของ ${nm(x.b)} โดนด้วย`:'คนโดนคือ'}</p><h3 style="font-size:26px">${nm(x.i)}</h3><div class="big mid">${x.t}</div>${(m=>m.length?`<p>บัดดี้ ${m.map(y=>nm(y.i)).join(', ')} เตรียมตัว</p>`:'')(S.q.filter(y=>x.b==null&&y.g==x.g&&y.b===x.i))}`,'#ffc928')+btn('ok','เรียบร้อย','go')+`<div class="two">${btn('swap',x.sip?'ขอเป็นภารกิจ':'เปลี่ยนภารกิจ','alt')}${btn('undo','กดผิด ยกเลิก','alt')}</div>`}</div>`;e.querySelector('button').focus({preventScroll:true})};
+let last;const show=()=>{$('app').innerHTML=V[S.v]()+(bdOn()&&S.g!='bud'&&!['home','ppl','score','intro','pair'].includes(S.v)?`<p class="bs">บัดดี้: ${pairs().map(t=>`<span>${t.map(nm).join(' ♥ ')}</span>`).join('')}</p>`:'');pen();if(last!==S.v){scrollTo(0,0);last=S.v}save()};
 
 /* ---------- ปุ่ม ---------- */
-const clear=()=>Object.assign(S,{end:null,left:null,open:0,ok:null,c:null,w:null,k:0,due:null,over:0,old:null,on:0});
+const clear=()=>Object.assign(S,{end:null,left:null,open:0,ok:null,c:null,w:null,k:0,due:null,over:0,old:null,on:0,ps:null});
 const go=v=>S.v=v;
 const deepq=()=>{S.w=pick('deep'+S.opt.deep);S.ok=0};
 const A={
@@ -231,7 +245,7 @@ score(){S.from=S.v;if(S.end&&S.left==null&&S.v!='bomb')S.left=left();go('score')
 back(){go(S.from||'home');if(S.left!=null&&['lip','who','bud'].includes(S.v))run(S.left/1000)},
 zero(){S.p.forEach(p=>p.s=0);S.tot=0},mood(m){S.mood=m},mode(m){S.mode=m},
 open(k){clear();S.g=k;go('intro')},rand(){const k=Object.keys(G).filter(k=>S.p.length>=G[k].min&&S.p.length<=(G[k].max||99)&&inMood(G[k]));const z=k.length?k:Object.keys(G);A.open(z[R(z.length)])},
-drv(i){S.p[i].d=+!S.p[i].d},del(i){if(S.p.length>2)S.p.splice(i,1);S.turn=0},
+drv(i){S.p[i].d=+!S.p[i].d},del(i){if(S.p.length>2){S.p.splice(i,1);S.bp=null}S.turn=0},
 mins(m){S.opt.mins=+m},lipm(k){S.opt.lip=k},deepm(k){S.opt.deep=+k},
 start(){clear();S.turn=R(S.p.length);
 if(S.g=='ban'){S.w=S.p.map(()=>pick('ban'));S.sl=S.p.map(()=>0);S.run=0;go('banset')}
@@ -252,15 +266,18 @@ spyok(){S.open=0;if(++S.k>=S.p.length){run(S.opt.mins*60);go('spyplay')}},
 spyvote(){S.end=S.left=null;go('spyvote')},
 acc(i){if(+i==S.spy){S.open=0;go('spycaught')}else A.spyr(1)},
 spyr(w){S.win=+w;go('spyend');hit(...(S.win?S.p.map((_,i)=>i).filter(i=>i!=S.spy):[S.spy]))},
-cdraw(){S.c=draw('card',52);beep(500);if(S.c%13==12){const p=S.p[S.turn];p.s=Math.max(0,p.s-1)}},cnext(){S.c=null;next()},
+cdraw(){S.c=draw('card',52);beep(500);if(S.c%13==7&&bdOn())S.bp=mkPairs(pairs());if(S.c%13==12){const p=S.p[S.turn];p.s=Math.max(0,p.s-1)}},cnext(){S.c=null;next()},
 hit(i){hit(+i)},all(){hit(...S.p.keys())},
 lgo(){S.ok=0;S.w=pick(S.opt.lip);run(60)},lok(){S.ok++;beep(880);S.w=pick(S.opt.lip)},lskip(){S.w=pick(S.opt.lip)},lnext(){S.ok=null;next()},
 wgo(){run(3);beep(500)},wnext(){S.ok=S.end=null;S.w=pick('who')},
 bgo(){if(S.ok)next();S.ok=0;S.w=pick('bomb');run(18+R(38));beep(400)},bpass(){next();beep(600)},
 dnext(){next();deepq()},dre(){deepq()},dall(){S.ok=1},
-bshuf(){bpair()},bstart(){bq()},bre(){S.z.q=pick(S.z.k)},bcnt(){S.z.ph='cnt';run(S.z.k=='bduo'?20:3);beep(500)},
+bshuf(){bpair(1)},bstart(){bq()},bre(){S.z.q=pick(S.z.k)},bcnt(){S.z.ph='cnt';run(S.z.k=='bduo'?20:3);beep(500)},
 byes(){const z=S.z;S.end=null;beep(880);if(++z.h[z.i]>=5){z.ph='end';return}z.i=(z.i+1)%z.t.length;bq()},
 bno(){const z=S.z,t=z.t[z.i];S.end=null;z.i=(z.i+1)%z.t.length;bq();hit(...t)},
+bd(){S.bd=S.bd?0:1},bdoff(){S.bd=0;A.start()},bnew(){S.ps=null;S.bp=mkPairs(pairs())},
+go1(){if(bdOn()&&S.g!='bud'){S.ps=null;pairs();go('pair')}else A.start()},
+bsw(i){i=+i;const a=S.ps;if(a==null){S.ps=i;return}S.ps=null;if(a!=i)S.bp=pairs().map(t=>t.map(x=>x==a?i:x==i?a:x))},
 due(){const d=S.due;S.due=null;hit(...d)},
 phit(){S.hand[S.turn].push(deal());beep(500);padv()},pstay(){padv()},pnext(){S.dl=(S.dl+1)%S.p.length;pdeal()},
 hgo(d){S.old=S.c;S.c=deal();const x=rk(S.c)-rk(S.old);beep(500);if(x*d<0){S.over=1;S.msg='พลาด';S.due=[S.turn]}else if(++S.n==3){S.over=1;S.msg=`${nm(S.turn)} รอด ถูกครบ 3 ใบ`}},
@@ -276,11 +293,11 @@ const a=[...S.p.keys()].filter(alive);if(a.length<2){z.prev=[...z.out,...a,...(z
 snext(){sdeal()},
 rdraw(){S.c=deal();beep(500);const j=su(S.c);if(++S.pos[j]==6){const o=S.bet.filter(b=>b!=j),m=Math.min(...o.map(b=>S.pos[b])),l=[...S.bet.keys()].filter(i=>S.bet[i]!=j&&S.pos[S.bet[i]]==m);S.due=l.length?l:null}},
 ok(){S.q.shift()},swap(){const q=S.q[0];q.sip=0;q.t=pick('job')},
-undo(){const q=S.q.shift();S.p[q.i].s=Math.max(0,S.p[q.i].s-1);if(S.v=='banset'&&q.old){S.sl[q.i]--;S.w[q.i]=q.old;S.end=Date.now()+S.left;S.left=null;go('banplay')}}
+undo(){const q=S.q.shift(),un=x=>S.p[x.i].s=Math.max(0,S.p[x.i].s-1);un(q);if(q.b==null)S.q=S.q.filter(x=>x.g==q.g&&x.b===q.i?(un(x),false):true);if(S.v=='banset'&&q.old){S.sl[q.i]--;S.w[q.i]=q.old;S.end=Date.now()+S.left;S.left=null;go('banplay')}}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const[a,x]=b.dataset.a.split(':');A[a](x);show()});
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.n){S.p[t.dataset.n].n=t.value.trim()||'คนที่ '+(+t.dataset.n+1);save()}else if(t.id=='new')S.draft=t.value});
-document.addEventListener('submit',e=>{e.preventDefault();const n=$('new').value.trim();if(!n||S.p.length>=12)return;S.p.push({n,d:0,s:0});S.draft='';show();$('new').focus()});
+document.addEventListener('submit',e=>{e.preventDefault();const n=$('new').value.trim();if(!n||S.p.length>=12)return;S.p.push({n,d:0,s:0});S.bp=null;S.draft='';show();$('new').focus()});
 let sec;setInterval(()=>{if(!S.end||S.left!=null||S.v=='score')return;const l=left(),s=Math.ceil(l/1000);
 if(l<=0){S.end=null;buzz();if(S.v=='banplay')go('banend');else if(S.v=='spyplay')go('spyvote');else if(S.v=='lip'){if(S.ok<3)hit(S.turn)}else if(S.v=='who')S.ok=1;else if(S.v=='bud')S.z.ph='judge';else if(S.v=='bomb'){S.ok=1;hit(S.turn)}show();return}
 const t=$('t');if(t)t.textContent=mmss(l);const c=$('c');if(c)c.textContent=s;
